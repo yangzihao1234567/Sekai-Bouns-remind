@@ -502,7 +502,7 @@ var recover=drinkSmall*1+drinkLarge*10+drinkAd*5;
 var result=eff+recover-costVal;
 if(result<0)result=0;
 state.stamina=result;
-state.lastUpdate=Date.now()+delayMs;
+// 不再重置 lastUpdate，回火计时器继续走
 var k=todayKey();if(!state.history[k])state.history[k]={c:0,w:0};state.history[k].c++;
 drinkSmall=0;drinkLarge=0;drinkAd=0;
 document.getElementById('drink-small').textContent='0';
