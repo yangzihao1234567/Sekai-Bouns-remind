@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>世界计划多彩舞台 feat. 初音ミク · Live Bonus 计算器</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--theme:#39C5BB;--theme-shadow:rgba(57,197,187,.3)}
+body{font-family:'Microsoft YaHei','黑体',sans-serif;background:linear-gradient(135deg,#e6e6fa 0%,#f0e6ff 100%);min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:20px}
+.artistic-decoration{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:hidden}
+.artistic-text{position:absolute;top:80px;left:80px;display:flex;flex-direction:column;align-items:flex-start;user-select:none;z-index:1}
+.text-line{font-family:'Arial Black','Arial Bold',Gadget,sans-serif;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.7);line-height:1;margin-bottom:5px;letter-spacing:1px;writing-mode:vertical-rl;text-orientation:mixed}
+.project-sekai{font-size:28px;margin-bottom:20px;-webkit-text-stroke:1.8px rgba(255,255,255,.7)}
+.colorful-stage{font-size:52px;margin-bottom:20px;-webkit-text-stroke:2.5px rgba(255,255,255,.7)}
+.feat-miku{font-size:22px;-webkit-text-stroke:1.2px rgba(255,255,255,.7)}
+#app{width:100%;max-width:520px;position:relative;z-index:2}
+.lb-bar{background:#fff;border-radius:16px;padding:18px 24px;box-shadow:0 10px 30px rgba(0,0,0,.15);display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:16px;position:relative;overflow:hidden}
+.lb-bar::before{content:'';position:absolute;top:0;left:0;width:100%;height:4px;background:var(--theme)}
+.battery-icon{position:relative;width:52px;height:26px;border:3px solid var(--theme);border-radius:6px;display:flex;align-items:center;padding:3px}
+.battery-icon::after{content:'';position:absolute;right:-7px;top:50%;transform:translateY(-50%);width:4px;height:12px;background:var(--theme);border-radius:0 3px 3px 0}
+.battery-fill{height:100%;background:var(--theme);border-radius:3px;transition:width .4s}
+.lb-num{font-size:32px;color:#FF6B9D;font-weight:bold;font-family:'黑体',sans-serif}
+.lb-max{font-size:18px;color:#FF6B9D;font-family:'黑体',sans-serif;font-weight:bold}
+.lb-timer{font-size:12px;color:#999;margin-top:2px;text-align:center}
+.lb-center{display:flex;flex-direction:column;align-items:center}
+.panel{background:#f8f8f8;border-radius:12px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.15);margin-bottom:14px}
+.panel-header{background:var(--theme);color:#fff;padding:14px 20px;font-size:18px;font-weight:bold;font-family:'黑体',sans-serif;cursor:pointer;display:flex;justify-content:space-between;align-items:center;user-select:none;transition:filter .2s}
+.panel-header:hover{filter:brightness(1.08)}
+.panel-arrow{transition:transform .3s;font-size:14px}
+.panel-arrow.open{transform:rotate(180deg)}
+.panel-body{padding:0;max-height:0;overflow:hidden;transition:max-height .4s ease,padding .3s;background:#f5f0ff}
+.panel-body.open{max-height:3000px;padding:20px}
+.slider-container{background:#fff;border-radius:16px;padding:20px;box-shadow:0 2px 8px rgba(0,0,0,.05);margin-bottom:16px}
+.slider-label{text-align:center;font-size:16px;color:#4A4A6A;margin-bottom:14px;font-family:'黑体',sans-serif;font-weight:bold}
+.slider-controls{display:flex;align-items:center;justify-content:center;gap:16px}
+.control-btn{width:44px;height:44px;border-radius:12px;border:2px solid #e0e0e0;background:#fff;font-size:24px;color:#4A4A6A;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;font-family:'黑体',sans-serif;font-weight:bold;user-select:none}
+.control-btn:hover{background:#f5f5f5;transform:scale(1.05)}
+.control-btn:active{transform:scale(.95)}
+.slider-track{flex:1;height:8px;background:#e0e0e0;border-radius:4px;position:relative;margin:0 10px;cursor:pointer}
+.slider-fill{height:100%;background:var(--theme);border-radius:4px;transition:width .1s;pointer-events:none}
+.slider-thumb{position:absolute;top:50%;transform:translate(-50%,-50%);width:24px;height:24px;background:#fff;border:3px solid var(--theme);border-radius:50%;box-shadow:0 2px 6px rgba(0,0,0,.2);transition:left .1s;pointer-events:none}
+.slider-value{text-align:center;margin-top:12px;font-size:28px;color:#FF6B9D;font-weight:bold;font-family:'黑体',sans-serif}
+.slider-value-label{text-align:center;font-size:13px;color:#888;margin-top:4px;font-family:'黑体',sans-serif}
+.drink-row{display:flex;align-items:center;justify-content:space-between;background:#fff;border-radius:12px;padding:14px 18px;margin-bottom:10px;box-shadow:0 2px 6px rgba(0,0,0,.04)}
+.drink-info{display:flex;flex-direction:column}
+.drink-name{font-size:13px;font-weight:bold;color:#4A4A6A;font-family:'黑体',sans-serif}
+.drink-desc{font-size:12px;color:#999}
+.drink-controls{display:flex;align-items:center;gap:12px}
+.drink-count{font-size:24px;font-weight:bold;color:#FF6B9D;min-width:36px;text-align:center;font-family:'黑体',sans-serif}.drink-btn{width:36px;height:36px;border-radius:10px;border:2px solid #e0e0e0;background:#fff;font-size:20px;color:#4A4A6A;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;font-weight:bold;user-select:none}
+.drink-btn:hover{background:#f5f5f5;transform:scale(1.08)}
+.drink-btn:active{transform:scale(.92)}
+.action-btn{width:100%;padding:14px;border:none;border-radius:25px;font-size:18px;font-weight:bold;cursor:pointer;transition:all .3s;font-family:'黑体',sans-serif;color:#fff;background:var(--theme);box-shadow:0 4px 8px var(--theme-shadow)}
+.action-btn:hover{transform:translateY(-2px);filter:brightness(1.05)}
+.action-btn:active{transform:scale(.97)}
+.action-btn.secondary{background:#fff;color:#4A4A6A;border:2px solid #e0e0e0;box-shadow:none}
+.action-btn.secondary:hover{background:#f5f5f5}
+.input-row{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.input-row label{font-size:14px;color:#4A4A6A;font-family:'黑体',sans-serif;font-weight:bold;white-space:nowrap}
+.text-input{flex:1;padding:10px 14px;border:2px solid #e0e0e0;border-radius:10px;font-size:16px;font-family:'黑体',sans-serif;color:#FF6B9D;outline:none;transition:border .2s;background:#fff;text-align:center}
+.text-input:focus{border-color:var(--theme)}
+.text-input.small{width:60px;flex:none}
+.section-title{font-size:15px;font-weight:bold;color:#4A4A6A;margin:16px 0 10px;font-family:'黑体',sans-serif;display:flex;align-items:center;gap:6px}
+.section-title::before{content:'';width:4px;height:16px;background:var(--theme);border-radius:2px}
+.hint{font-size:12px;color:#999;line-height:1.6;margin-top:6px;font-family:'黑体',sans-serif}
+.calendar-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal-header{text-align:center;font-size:12px;color:#999;font-weight:bold;padding:4px 0;font-family:'黑体',sans-serif}
+.cal-day{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:8px;font-size:14px;font-weight:bold;font-family:'黑体',sans-serif;transition:all .2s;color:#FF6B9D}
+.cal-day.empty{background:transparent}
+.cal-day.none{background:#e8e8e8;color:#bbb}
+.cal-day.checked{background:#FF6B9D;color:#fff}
+.cal-day.good{background:var(--theme);color:#fff}
+.cal-day.today{box-shadow:0 0 0 2px #FF6B9D}
+.cal-nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.cal-nav-btn{background:none;border:none;font-size:20px;cursor:pointer;color:#4A4A6A;padding:4px 10px;border-radius:8px}
+.cal-nav-btn:hover{background:rgba(0,0,0,.05)}
+.cal-month{font-size:16px;font-weight:bold;color:#FF6B9D;font-family:'黑体',sans-serif}
+.cal-legend{display:flex;gap:14px;margin-top:12px;justify-content:center;flex-wrap:wrap}
+.cal-legend-item{display:flex;align-items:center;gap:5px;font-size:12px;color:#666}
+.cal-legend-dot{width:12px;height:12px;border-radius:4px}
+.setting-item{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid #eee}
+.setting-label{font-size:15px;color:#4A4A6A;font-family:'黑体',sans-serif;font-weight:bold}
+.setting-sub{font-size:12px;color:#999;margin-top:2px}
+.toggle-switch{position:relative;width:48px;height:26px;cursor:pointer;flex-shrink:0}
+.toggle-switch input{opacity:0;width:0;height:0}
+.toggle-slider{position:absolute;top:0;left:0;right:0;bottom:0;background:#ccc;border-radius:13px;transition:.3s}
+.toggle-slider::before{content:'';position:absolute;width:20px;height:20px;left:3px;bottom:3px;background:#fff;border-radius:50%;transition:.3s}
+.toggle-switch input:checked+.toggle-slider{background:var(--theme)}
+.toggle-switch input:checked+.toggle-slider::before{transform:translateX(22px)}
+.theme-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:8px}
+.theme-dot{width:100%;aspect-ratio:1;border-radius:10px;cursor:pointer;border:3px solid transparent;transition:all .2s;display:flex;align-items:center;justify-content:center;font-size:8px;color:#fff;font-weight:bold;text-shadow:0 1px 3px rgba(0,0,0,.6);text-align:center;line-height:1.1;padding:2px;overflow:hidden}
+.theme-dot:hover{transform:scale(1.12)}
+.theme-dot.active{border-color:#4A4A6A;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.theme-group-label{font-size:12px;color:#999;margin:10px 0 4px;font-family:'黑体',sans-serif;font-weight:bold}
+.sub-section{background:#fff;border-radius:12px;padding:16px;margin-top:12px;box-shadow:0 2px 6px rgba(0,0,0,.04)}
+.pre-checkin-section{transition:all .3s;overflow:hidden;max-height:200px;opacity:1}
+.pre-checkin-section.hidden{max-height:0!important;opacity:0;margin:0;padding:0}
+.data-btns{display:flex;gap:10px}
+.data-btns .action-btn{flex:1}.toast{position:fixed;top:20px;left:50%;transform:translateX(-50%) translateY(-100px);background:#4A4A6A;color:#fff;padding:12px 24px;border-radius:25px;font-size:15px;font-family:'黑体',sans-serif;z-index:999;transition:transform .4s ease;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.lang-select{padding:8px 12px;border:2px solid #e0e0e0;border-radius:10px;font-size:14px;font-family:'黑体',sans-serif;color:#4A4A6A;background:#fff;cursor:pointer;outline:none}
+.notif-status{font-size:11px;margin-top:4px;padding:3px 8px;border-radius:8px;display:inline-block}
+.notif-granted{background:#d4edda;color:#155724}
+.notif-denied{background:#f8d7da;color:#721c24}
+.notif-default{background:#fff3cd;color:#856404}
+</style>
+</head>
+<body>
+<div class="artistic-decoration">
+<div class="artistic-text">
+<div class="text-line project-sekai">Project SEKAI</div>
+<div class="text-line colorful-stage">COLORFUL STAGE</div>
+<div class="text-line feat-miku">feat. HATSUNE MIKU</div>
+</div>
+</div>
+<div id="app">
+<div class="lb-bar">
+<div class="battery-icon"><div class="battery-fill" id="battery-fill" style="width:100%"></div></div>
+<div class="lb-center">
+<div><span class="lb-num" id="lb-display">25</span><span class="lb-max"> / 25</span></div>
+<div class="lb-timer" id="lb-timer">--:--</div>
+</div>
+</div>
+
+<div class="panel">
+<div class="panel-header" onclick="togglePanel('checkin')"><span id="t-panel-checkin"></span><span class="panel-arrow open" id="arrow-checkin">▼</span></div>
+<div class="panel-body open" id="body-checkin">
+<div class="slider-container">
+<div class="slider-label" id="t-cost-label"></div>
+<div class="slider-controls">
+<button class="control-btn" onclick="adjCost(-1)">−</button>
+<div class="slider-track" id="cost-track"><div class="slider-fill" id="cost-fill" style="width:44%"></div><div class="slider-thumb" id="cost-thumb" style="left:44%"></div></div>
+<button class="control-btn" onclick="adjCost(1)">+</button>
+</div>
+<div class="slider-value" id="cost-value">5</div>
+<div class="slider-value-label" id="cost-label-text"></div>
+</div>
+<div class="pre-checkin-section" id="pre-checkin-area">
+<div class="section-title" id="t-delay-title"></div>
+<div class="hint" id="t-delay-hint"></div>
+<div class="input-row">
+<input type="text" class="text-input small" id="delay-min" placeholder="mm" maxlength="2">
+<span style="color:#FF6B9D;font-weight:bold;font-size:18px">:</span>
+<input type="text" class="text-input small" id="delay-sec" placeholder="ss" maxlength="2">
+</div>
+</div>
+<div class="section-title" id="t-drink-title"></div>
+<div class="drink-row"><div class="drink-info"><span class="drink-name" id="t-drink-s"></span><span class="drink-desc" id="t-drink-s-desc"></span></div>
+<div class="drink-controls">
+<button class="drink-btn" onclick="adjDrink('small',-1)">−</button>
+<span class="drink-count" id="drink-small">0</span>
+<button class="drink-btn" onclick="adjDrink('small',1)">+</button>
+</div>
+</div>
+<div class="drink-row">
+<div class="drink-info"><span class="drink-name" id="t-drink-l"></span><span class="drink-desc" id="t-drink-l-desc"></span></div>
+<div class="drink-controls">
+<button class="drink-btn" onclick="adjDrink('large',-1)">−</button>
+<span class="drink-count" id="drink-large">0</span>
+<button class="drink-btn" onclick="adjDrink('large',1)">+</button>
+</div>
+</div>
+<button class="action-btn" id="t-checkin-btn" onclick="doCheckin()"></button>
+</div>
+</div>
+
+<div class="panel">
+<div class="panel-header" onclick="togglePanel('calendar')"><span id="t-panel-cal"></span><span class="panel-arrow" id="arrow-calendar">▼</span></div>
+<div class="panel-body" id="body-calendar">
+<div class="cal-nav">
+<button class="cal-nav-btn" onclick="calNav(-1)">◀</button>
+<span class="cal-month" id="cal-month"></span>
+<button class="cal-nav-btn" onclick="calNav(1)">▶</button>
+</div>
+<div class="calendar-grid" id="cal-grid"></div>
+<div class="cal-legend" id="cal-legend"></div>
+</div>
+</div>
+
+<div class="panel">
+<div class="panel-header" onclick="togglePanel('data')"><span id="t-panel-data"></span><span class="panel-arrow" id="arrow-data">▼</span></div>
+<div class="panel-body" id="body-data">
+<div class="data-btns">
+<button class="action-btn secondary" onclick="exportData()" id="t-export"></button>
+<button class="action-btn secondary" onclick="document.getElementById('import-file').click()" id="t-import"></button>
+</div>
+<input type="file" id="import-file" accept=".json" style="display:none" onchange="importData(event)">
+</div>
+</div>
+
+<div class="panel">
+<div class="panel-header" onclick="togglePanel('settings')"><span id="t-panel-set"></span><span class="panel-arrow" id="arrow-settings">▼</span></div>
+<div class="panel-body" id="body-settings">
+<div class="setting-item">
+<div><div class="setting-label" id="t-lang-label"></div></div>
+<select class="lang-select" id="lang-select" onchange="changeLang()">
+<option value="meme">梗多中文</option><option value="colloquial">通俗易懂</option>
+<option value="zh-cn">简体中文</option>
+<option value="zh-tw">繁體中文</option>
+<option value="ja">日本語</option>
+<option value="en">English</option>
+</select>
+</div>
+<div class="setting-item">
+<div>
+<div class="setting-label" id="t-remind"></div>
+<div class="setting-sub" id="t-remind-sub"></div>
+<div class="notif-status" id="notif-status"></div>
+</div>
+<label class="toggle-switch"><input type="checkbox" id="set-remind" onchange="toggleReminder()"><span class="toggle-slider"></span></label>
+</div>
+<div class="setting-item">
+<div><div class="setting-label" id="t-precheck"></div><div class="setting-sub" id="t-precheck-sub"></div></div>
+<label class="toggle-switch"><input type="checkbox" id="set-precheck" checked onchange="togglePreCheck()"><span class="toggle-slider"></span></label>
+</div>
+<div class="section-title" id="t-theme-title"></div>
+<div class="hint" style="margin-bottom:8px" id="t-theme-hint"></div>
+<div id="theme-sections"></div>
+<div class="section-title" id="t-calib-title"></div>
+<div class="sub-section">
+<div class="hint" style="margin-bottom:10px" id="t-calib-hint"></div>
+<div class="input-row"><label id="t-calib-cur"></label><input type="number" class="text-input small" id="cal-lb" min="0" max="25" placeholder="25"></div>
+<div class="input-row"><label id="t-calib-next"></label><input type="text" class="text-input small" id="cal-min" placeholder="mm" maxlength="2"><span style="color:#FF6B9D;font-weight:bold;font-size:18px">:</span><input type="text" class="text-input small" id="cal-sec" placeholder="ss" maxlength="2"></div>
+<button class="action-btn" style="margin-top:10px" id="t-calib-btn" onclick="calibrate()"></button>
+</div>
+</div>
+</div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+// ===== 全局变量 =====
+var CHARS, GROUP_NAMES, LANG_IDX, I18N;
+var state, costVal, drinkSmall, drinkLarge, calYear, calMonth;
+var L, langIdx;
+
+// ===== 角色数据 =====
+CHARS = [
+{name:['miku','miku','初音ミク','初音未来','初音未來','Hatsune Miku'],color:'#39C5BB',g:0},
+{name:['rin','rin','鏡音リン','镜音铃','鏡音鈴','Kagamine Rin'],color:'#FFA500',g:0},
+{name:['len','len','鏡音レン','镜音连','鏡音連','Kagamine Len'],color:'#FFE211',g:0},
+{name:['luka','luka','巡音ルカ','巡音流歌','巡音流歌','Megurine Luka'],color:'#FFC0CB',g:0},
+{name:['meiko','meiko','MEIKO','MEIKO','MEIKO','MEIKO'],color:'#D80000',g:0},
+{name:['kaito','kaito','KAITO','KAITO','KAITO','KAITO'],color:'#0000FF',g:0},
+{name:['ichika','ichika','星乃一歌','星乃一歌','星乃一歌','Hoshino Ichika'],color:'#33AAEE',g:1},
+{name:['saki','saki','天馬咲希','天马咲希','天馬咲希','Tenma Saki'],color:'#FFDD44',g:1},{name:['honami','honami','望月穂波','望月穗波','望月穗波','Mochizuki Honami'],color:'#EE6666',g:1},
+{name:['shiho','shiho','日野森志歩','日野森志步','日野森志步','Hinomori Shiho'],color:'#BBDD22',g:1},
+{name:['mnr','mnr','花里みのり','花里实乃理','花里實乃理','Hanasato Minori'],color:'#FFCCAA',g:2},
+{name:['haruka','haruka','桐谷遥','桐谷遥','桐谷遙','Kiritani Haruka'],color:'#99CCFF',g:2},
+{name:['airi','airi','桃井愛莉','桃井爱莉','桃井愛莉','Momoi Airi'],color:'#FF6699',g:2},
+{name:['shizuku','shizuku','日野森雫','日野森雫','日野森雫','Hinomori Shizuku'],color:'#99EEDD',g:2},
+{name:['kohane','kohane','小豆沢こはね','小豆泽心羽','小豆澤心羽','Azusawa Kohane'],color:'#FF6699',g:3},
+{name:['an','an','白石杏','白石杏','白石杏','Shiraishi An'],color:'#00BBDD',g:3},
+{name:['akito','akito','東雲彰人','东云彰人','東雲彰人','Shinonome Akito'],color:'#FF7722',g:3},
+{name:['touya','touya','青柳冬弥','青柳冬弥','青柳冬彌','Aoyagi Touya'],color:'#0077DD',g:3},
+{name:['tsukasa','tsukasa','天馬司','天马司','天馬司','Tenma Tsukasa'],color:'#FFBB00',g:4},
+{name:['emu','emu','鳳えむ','凤笑梦','鳳笑夢','Otori Emu'],color:'#FF66BB',g:4},
+{name:['nene','nene','草薙寧々','草薙宁宁','草薙寧寧','Kusanagi Nene'],color:'#33DD99',g:4},
+{name:['rui','rui','神代類','神代类','神代類','Kamishiro Rui'],color:'#BB88EE',g:4},
+{name:['kanade','kanade','宵崎奏','宵崎奏','宵崎奏','Yoisaki Kanade'],color:'#BB6688',g:5},
+{name:['mafuyu','mafuyu','朝比奈まふゆ','朝比奈真冬','朝比奈真冬','Asahina Mafuyu'],color:'#8888CC',g:5},
+{name:['ena','ena','東雲絵名','东云绘名','東雲繪名','Shinonome Ena'],color:'#CCAA88',g:5},
+{name:['mzk','mzk','暁山瑞希','晓山瑞希','曉山瑞希','Akiyama Mizuki'],color:'#DDAACC',g:5}
+];
+
+GROUP_NAMES = [
+['V家歌姬','V家歌姬','バーチャル・シンガー','虚拟歌手','虛擬歌手','Virtual Singer'],
+['狮雨/星绊','Leo/need','Leo/need','Leo/need','Leo/need','Leo/need'],
+['萌萌飞跃少女团','MORE MORE JUMP!','MORE MORE JUMP!','MORE MORE JUMP!','MORE MORE JUMP!','MORE MORE JUMP!'],
+['炫狂小队','Vivid BAD SQUAD','Vivid BAD SQUAD','Vivid BAD SQUAD','Vivid BAD SQUAD','Vivid BAD SQUAD'],
+['奇幻仙境演出秀','Wonderlands×Showtime','Wonderlands×Showtime','Wonderlands×Showtime','Wonderlands×Showtime','Wonderlands×Showtime'],
+['25时夜音见','25时','25時、ナイトコードで。','25时，在Night Code中。','25時，在Night Code中。','25-ji, Nightcord de.']
+];
+
+LANG_IDX = {meme:0, colloquial:1, ja:2, 'zh-cn':3, 'zh-tw':4, en:5};
+
+// ===== 多语言 =====
+I18N = {
+meme: {
+panel_checkin:'⚡ 打卡', panel_cal:'📅 日历', panel_data:'💾 数据', panel_set:'⚙️ 设置',
+cost_label:'消耗火', cost_unit:'火',
+delay_title:'延迟时间（选填）',
+delay_hint:'打之前打卡用的。比如要打两把🦐就填 10、03:00',
+drink_title:'火罐', drink_s:'小火罐', drink_s_desc:'回 1 火', drink_l:'大火罐', drink_l_desc:'回 10 火',
+checkin_btn:'✅ 打卡',
+timer_full:'火满了！', timer_next:'下次回火: ',
+cal_none:'没打', cal_checked:'打了', cal_good:'浪费少',
+remind:'提醒功能', remind_sub:'部署到服务器后可用（PC/安卓）',
+precheck:'提前打卡', precheck_sub:'关了就不显示延迟时间',
+theme_title:'主题色', theme_hint:'选喜欢的角色，默认miku',
+calib_title:'校准', calib_hint:'用久了可能不准', calib_cur:'当前火', calib_next:'距下次回火', calib_btn:'🔧 校准',
+lang:'语言', export_btn:'📤 导出', import_btn:'📥 导入',
+toast_success:'打卡成功！', toast_fail:'火不够！现在 ', toast_need:' 需要 ',
+toast_calib:'校准完成！', toast_export:'导出成功', toast_import:'导入成功', toast_import_err:'文件不对啊',
+notif_title:'🔥 火回满了！', notif_body:'火满了快去用！', notif_recover:'🔥 回火了', notif_recover_body:'火+1 当前',notif_granted:'通知已开启 ✓', notif_denied:'通知被拒绝 ✗', notif_default:'点开关请求权限',
+month_fmt: function(y,m){return y+'年'+(m+1)+'月';}
+},
+colloquial: {
+panel_checkin:'⚡ 打卡', panel_cal:'📅 日历', panel_data:'💾 数据', panel_set:'⚙️ 设置',
+cost_label:'消耗火', cost_unit:'火',
+delay_title:'延迟时间（选填）',
+delay_hint:'打之前打卡用的。比如要打两把"龙虾"就填 10、03:00',
+drink_title:'火罐', drink_s:'小火罐', drink_s_desc:'回 1 火', drink_l:'大火罐', drink_l_desc:'回 10 火',
+checkin_btn:'✅ 打卡',
+timer_full:'火满了！', timer_next:'下次回火: ',
+cal_none:'没打', cal_checked:'打了', cal_good:'浪费少',
+remind:'提醒功能', remind_sub:'部署到服务器后可用（PC/安卓）',
+precheck:'提前打卡', precheck_sub:'关了就不显示延迟时间',
+theme_title:'主题色', theme_hint:'选喜欢的角色，默认miku',
+calib_title:'校准', calib_hint:'用久了可能不准', calib_cur:'当前火', calib_next:'距下次回火', calib_btn:'🔧 校准',
+lang:'语言', export_btn:'📤 导出', import_btn:'📥 导入',
+toast_success:'打卡成功！', toast_fail:'火不够！现在 ', toast_need:' 需要 ',
+toast_calib:'校准完成！', toast_export:'导出成功', toast_import:'导入成功', toast_import_err:'文件不对啊',
+notif_title:'🔥 火回满了！', notif_body:'火满了快去用！', notif_recover:'🔥 回火了', notif_recover_body:'火+1 当前',
+notif_granted:'通知已开启 ✓', notif_denied:'通知被拒绝 ✗', notif_default:'点开关请求权限',
+month_fmt: function(y,m){return y+'年'+(m+1)+'月';}
+},
+'zh-cn': {
+panel_checkin:'⚡ 打卡', panel_cal:'📅 日历', panel_data:'💾 数据', panel_set:'⚙️ 设置',
+cost_label:'消耗 Live Bonus', cost_unit:'Live Bonus',
+delay_title:'延迟时间（选填）',
+delay_hint:'消耗前打卡时使用。例如打两把「孑然妒火」则填 10、03:00',
+drink_title:'体力饮料', drink_s:'体力饮料（小）', drink_s_desc:'回复 1', drink_l:'体力饮料（大）', drink_l_desc:'回复 10',
+checkin_btn:'✅ 打卡',
+timer_full:'Live Bonus 已满', timer_next:'下次回复: ',
+cal_none:'未打卡', cal_checked:'已打卡', cal_good:'浪费<5',
+remind:'提醒功能', remind_sub:'部署到服务器后可用（PC/安卓）',
+precheck:'提前打卡', precheck_sub:'关闭后隐藏延迟时间选项',
+theme_title:'主题色设置', theme_hint:'选择角色，默认为初音未来',
+calib_title:'校准', calib_hint:'长时间使用后数据可能不准', calib_cur:'当前 Live Bonus', calib_next:'距下次回复', calib_btn:'🔧 校准',
+lang:'语言', export_btn:'📤 导出', import_btn:'📥 导入',
+toast_success:'打卡成功！', toast_fail:'Live Bonus 不足！当前 ', toast_need:'，需要 ',
+toast_calib:'校准完成！', toast_export:'导出成功', toast_import:'导入成功', toast_import_err:'文件格式错误',
+notif_title:'Live Bonus 已回满', notif_body:'快去使用吧！', notif_recover:'Live Bonus +1', notif_recover_body:'当前: ',
+notif_granted:'通知已开启 ✓', notif_denied:'通知被拒绝 ✗', notif_default:'点开关请求权限',
+month_fmt: function(y,m){return y+'年'+(m+1)+'月';}
+},
+'zh-tw': {
+panel_checkin:'⚡ 打卡', panel_cal:'📅 日曆', panel_data:'💾 數據', panel_set:'⚙️ 設定',
+cost_label:'消耗 Live Bonus', cost_unit:'Live Bonus',
+delay_title:'延遲時間（選填）',
+delay_hint:'消耗前打卡時使用。例如打兩把「孑然爐火」則填 10、03:00',
+drink_title:'體力飲料', drink_s:'體力飲料（小）', drink_s_desc:'回復 1', drink_l:'體力飲料（大）', drink_l_desc:'回復 10',
+checkin_btn:'✅ 打卡',timer_full:'Live Bonus 已滿', timer_next:'下次回復: ',
+cal_none:'未打卡', cal_checked:'已打卡', cal_good:'浪費<5',
+remind:'提醒功能', remind_sub:'部署到伺服器後可用（PC/安卓）',
+precheck:'提前打卡', precheck_sub:'關閉後隱藏延遲時間選項',
+theme_title:'主題色設定', theme_hint:'選擇角色，預設為初音未來',
+calib_title:'校準', calib_hint:'長時間使用後數據可能不準', calib_cur:'當前 Live Bonus', calib_next:'距下次回復', calib_btn:'🔧 校準',
+lang:'語言', export_btn:'📤 匯出', import_btn:'📥 匯入',
+toast_success:'打卡成功！', toast_fail:'Live Bonus 不足！當前 ', toast_need:'，需要 ',
+toast_calib:'校準完成！', toast_export:'匯出成功', toast_import:'匯入成功', toast_import_err:'檔案格式錯誤',
+notif_title:'Live Bonus 已回滿', notif_body:'快去使用吧！', notif_recover:'Live Bonus +1', notif_recover_body:'當前: ',
+notif_granted:'通知已開啟 ✓', notif_denied:'通知被拒絕 ✗', notif_default:'點開關請求權限',
+month_fmt: function(y,m){return y+'年'+(m+1)+'月';}
+},
+ja: {
+panel_checkin:'⚡ チェックイン', panel_cal:'📅 カレンダー', panel_data:'💾 データ', panel_set:'⚙️ 設定',
+cost_label:'ライブボーナス消費', cost_unit:'LB',
+delay_title:'遅延時間（任意）',
+delay_hint:'例：「独りんぼエンヴィー」2回なら 10、03:00',
+drink_title:'LBドリンク', drink_s:'ドリンク（小）', drink_s_desc:'1 回復', drink_l:'ドリンク（大）', drink_l_desc:'10 回復',
+checkin_btn:'✅ チェックイン',
+timer_full:'LB満タン', timer_next:'次回回復: ',
+cal_none:'未', cal_checked:'済', cal_good:'浪費<5',
+remind:'リマインダー', remind_sub:'サーバーデプロイ後に利用可能（PC/Android）',
+precheck:'事前チェックイン', precheck_sub:'オフで遅延時間を非表示',
+theme_title:'テーマカラー', theme_hint:'デフォルトは初音ミク',
+calib_title:'キャリブレーション', calib_hint:'長時間使用後に不正確になる場合あり', calib_cur:'現在のLB', calib_next:'次回回復まで', calib_btn:'🔧 実行',
+lang:'言語', export_btn:'📤 出力', import_btn:'📥 入力',
+toast_success:'チェックイン完了！', toast_fail:'LB不足！現在 ', toast_need:'、必要 ',
+toast_calib:'完了！', toast_export:'出力完了', toast_import:'入力完了', toast_import_err:'形式エラー',
+notif_title:'LB満タン！', notif_body:'使いに行きましょう！', notif_recover:'LB +1', notif_recover_body:'現在: ',
+notif_granted:'通知許可済み ✓', notif_denied:'通知拒否 ✗', notif_default:'スイッチで許可',
+month_fmt: function(y,m){return y+'年'+(m+1)+'月';}
+},
+en: {
+panel_checkin:'⚡ Check-in', panel_cal:'📅 Calendar', panel_data:'💾 Data', panel_set:'⚙️ Settings',
+cost_label:'Live Bonus Cost', cost_unit:'LB',
+delay_title:'Delay Time (optional)',
+delay_hint:'E.g. 2x "Hitorinbo Envy" = 10, 03:00',
+drink_title:'LB Drinks', drink_s:'LB Drink (S)', drink_s_desc:'Recovers 1', drink_l:'LB Drink (L)', drink_l_desc:'Recovers 10',
+checkin_btn:'✅ Check-in',
+timer_full:'LB Full', timer_next:'Next: ',
+cal_none:'No', cal_checked:'Done', cal_good:'Waste<5',
+remind:'Reminder', remind_sub:'Available after server deploy (PC/Android)',
+precheck:'Pre-check-in', precheck_sub:'Hide delay when off',
+theme_title:'Theme', theme_hint:'Default: Hatsune Miku',
+calib_title:'Calibration', calib_hint:'May drift over time', calib_cur:'Current LB', calib_next:'Next recovery', calib_btn:'🔧 Calibrate',
+lang:'Language', export_btn:'📤 Export', import_btn:'📥 Import',
+toast_success:'Done!', toast_fail:'Not enough! Current ', toast_need:', need ',
+toast_calib:'Calibrated!', toast_export:'Exported', toast_import:'Imported', toast_import_err:'Invalid file',
+notif_title:'LB Full!', notif_body:'Go use it!', notif_recover:'LB +1', notif_recover_body:'Current: ',notif_granted:'Granted ✓', notif_denied:'Denied ✗', notif_default:'Toggle to request',
+month_fmt: function(y,m){var n=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];return n[m]+' '+y;}
+}
+};
+
+// ===== 状态 =====
+state = {stamina:25, lastUpdate:Date.now(), history:{}, settings:{remind:false, precheck:true, theme:0, lang:'meme'}};
+costVal = 5;
+drinkSmall = 0;
+drinkLarge = 0;
+L = I18N.meme;
+langIdx = 0;
+
+function T(k){ return L[k] || k; }
+
+// ===== localStorage =====
+function saveState(){ try{localStorage.setItem('psekai_lb6', JSON.stringify(state));}catch(e){} }
+function loadState(){ try{var d=JSON.parse(localStorage.getItem('psekai_lb6')); if(d){state=d;}}catch(e){} }
+
+// ===== 通知 =====
+function sendNotif(title, body){
+if(!state.settings.remind) return;
+if(typeof Notification === 'undefined') return;
+if(Notification.permission === 'granted'){
+try{ new Notification(title, {body:body}); }catch(e){}
+}
+}
+
+function updateNotifStatus(){
+var el = document.getElementById('notif-status');
+if(typeof Notification === 'undefined'){ el.textContent='N/A'; el.className='notif-status notif-denied'; return; }
+var p = Notification.permission;
+if(p==='granted'){ el.textContent=T('notif_granted'); el.className='notif-status notif-granted'; }
+else if(p==='denied'){ el.textContent=T('notif_denied'); el.className='notif-status notif-denied'; }
+else { el.textContent=T('notif_default'); el.className='notif-status notif-default'; }
+}
+
+function toggleReminder(){
+var cb = document.getElementById('set-remind');
+if(cb.checked){
+if(typeof Notification === 'undefined'){ cb.checked=false; return; }
+Notification.requestPermission().then(function(perm){
+if(perm==='granted'){ state.settings.remind=true; saveState(); updateNotifStatus(); sendNotif(T('notif_title'), T('notif_body')); }
+else { cb.checked=false; state.settings.remind=false; saveState(); updateNotifStatus(); }
+});
+} else { state.settings.remind=false; saveState(); updateNotifStatus(); }
+}
+
+// ===== 体力计算 =====
+function recalcLB(){var now = Date.now();
+var elapsed = now - state.lastUpdate;
+var recovered = Math.floor(elapsed / 1800000);
+if(recovered > 0){
+var waste = Math.max(0, (state.stamina + recovered) - 25);
+if(waste > 0) addWaste(waste);
+var old = state.stamina;
+state.stamina = Math.min(25, state.stamina + recovered);
+state.lastUpdate += recovered * 1800000;
+if(state.settings.remind && state.stamina > old){
+sendNotif(T('notif_recover'), T('notif_recover_body') + state.stamina + '/25');
+}
+if(state.settings.remind && state.stamina >= 25 && old < 25){
+sendNotif(T('notif_title'), T('notif_body'));
+}
+}
+updateDisplay();
+saveState();
+}
+
+function addWaste(a){
+var k = todayKey();
+if(!state.history[k]) state.history[k] = {c:0, w:0};
+state.history[k].w += a;
+}
+
+function todayKey(){
+var d = new Date();
+return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+
+function tick(){
+var now = Date.now();
+var elapsed = now - state.lastUpdate;
+if(elapsed >= 1800000){ recalcLB(); return; }
+var remain = 1800000 - elapsed;
+var m = Math.floor(remain/60000);
+var s = Math.floor((remain%60000)/1000);
+var timerEl = document.getElementById('lb-timer');
+if(state.stamina >= 25){ timerEl.textContent = T('timer_full'); }
+else { timerEl.textContent = T('timer_next') + String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0'); }
+document.getElementById('lb-display').textContent = state.stamina;
+document.getElementById('battery-fill').style.width = (state.stamina/25*100)+'%';
+}
+
+function updateDisplay(){ tick(); }
+
+// ===== 打卡 =====
+function adjCost(d){ costVal = Math.max(1, Math.min(10, costVal+d)); updateCostUI(); }
+function updateCostUI(){var pct = (costVal-1)/9*100;
+document.getElementById('cost-fill').style.width = pct+'%';
+document.getElementById('cost-thumb').style.left = pct+'%';
+document.getElementById('cost-value').textContent = costVal;
+document.getElementById('cost-label-text').textContent = costVal + ' ' + T('cost_unit');
+}
+
+function adjDrink(t, d){
+if(t==='small'){ drinkSmall=Math.max(0,drinkSmall+d); document.getElementById('drink-small').textContent=drinkSmall; }
+else { drinkLarge=Math.max(0,drinkLarge+d); document.getElementById('drink-large').textContent=drinkLarge; }
+}
+
+function doCheckin(){
+recalcLB();
+var delayMs = 0;
+if(state.settings.precheck){
+var dm = parseInt(document.getElementById('delay-min').value)||0;
+var ds = parseInt(document.getElementById('delay-sec').value)||0;
+delayMs = (dm*60+ds)*1000;
+}
+var eff = state.stamina;
+if(delayMs > 0) eff = Math.min(25, state.stamina + Math.floor(delayMs/1800000));
+if(eff < costVal){ showToast('⚠️ '+T('toast_fail')+eff+T('toast_need')+costVal); return; }
+state.stamina = Math.min(25, eff - costVal + drinkSmall + drinkLarge*10);
+state.lastUpdate = Date.now() + delayMs;
+var k = todayKey();
+if(!state.history[k]) state.history[k]={c:0,w:0};
+state.history[k].c++;
+drinkSmall=0; drinkLarge=0;
+document.getElementById('drink-small').textContent='0';
+document.getElementById('drink-large').textContent='0';
+document.getElementById('delay-min').value='';
+document.getElementById('delay-sec').value='';
+updateDisplay(); renderCalendar(); saveState();
+showToast('✅ '+T('toast_success'));
+}
+
+// ===== 日历 =====
+function calNav(d){ calMonth+=d; if(calMonth<0){calMonth=11;calYear--;} if(calMonth>11){calMonth=0;calYear++;} renderCalendar(); }
+
+function renderCalendar(){
+document.getElementById('cal-month').textContent = L.month_fmt(calYear, calMonth);
+var grid = document.getElementById('cal-grid');
+grid.innerHTML = '';
+var lang = state.settings.lang;
+var days;
+if (lang === 'en') {
+    days = ['Su','Mo','Tu','We','Th','Fr','Sa'];
+} else if (lang === 'ja') {
+    days = ['日','月','火','水','木','金','土'];
+} else {
+    days = ['日','一','二','三','四','五','六'];
+}
+for(var i=0;i<7;i++){ var h=document.createElement('div'); h.className='cal-header'; h.textContent=days[i]; grid.appendChild(h); }
+var first = new Date(calYear, calMonth, 1).getDay();
+var total = new Date(calYear, calMonth+1, 0).getDate();
+var tk = todayKey();
+for(var i=0;i<first;i++){ var e=document.createElement('div'); e.className='cal-day empty'; grid.appendChild(e); }for(var d=1;d<=total;d++){
+var key = calYear+'-'+String(calMonth+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+var el = document.createElement('div');
+el.className = 'cal-day';
+el.textContent = d;
+var rec = state.history[key];
+if(rec && rec.c > 0){ el.classList.add(rec.w<5?'good':'checked'); }
+else { el.classList.add('none'); }
+if(key===tk) el.classList.add('today');
+grid.appendChild(el);
+}
+var legend = document.getElementById('cal-legend');
+legend.innerHTML = '<div class="cal-legend-item"><div class="cal-legend-dot" style="background:#e8e8e8"></div>'+T('cal_none')+'</div>'
++'<div class="cal-legend-item"><div class="cal-legend-dot" style="background:#FF6B9D"></div>'+T('cal_checked')+'</div>'
++'<div class="cal-legend-item"><div class="cal-legend-dot" style="background:var(--theme)"></div>'+T('cal_good')+'</div>';
+}
+
+// ===== 面板 =====
+function togglePanel(id){
+document.getElementById('body-'+id).classList.toggle('open');
+document.getElementById('arrow-'+id).classList.toggle('open');
+}
+
+function togglePreCheck(){
+var on = document.getElementById('set-precheck').checked;
+state.settings.precheck = on;
+var area = document.getElementById('pre-checkin-area');
+if(on){ area.classList.remove('hidden'); } else { area.classList.add('hidden'); }
+saveState();
+}
+
+// ===== 主题 =====
+function buildThemes(){
+var container = document.getElementById('theme-sections');
+container.innerHTML = '';
+for(var g=0;g<6;g++){
+var label = document.createElement('div');
+label.className = 'theme-group-label';
+label.textContent = GROUP_NAMES[g][langIdx];
+container.appendChild(label);
+var grid = document.createElement('div');
+grid.className = 'theme-grid';
+for(var i=0;i<CHARS.length;i++){
+if(CHARS[i].g !== g) continue;
+var c = CHARS[i];
+var el = document.createElement('div');
+el.className = 'theme-dot' + (i===state.settings.theme?' active':'');
+el.style.background = c.color;
+el.textContent = c.name[langIdx];
+el.title = c.name[2];el.setAttribute('data-idx', i);
+el.onclick = function(){ var idx=parseInt(this.getAttribute('data-idx')); applyTheme(idx); state.settings.theme=idx; saveState(); buildThemes(); };
+grid.appendChild(el);
+}
+container.appendChild(grid);
+}
+}
+
+function applyTheme(idx){
+var c = CHARS[idx].color;
+document.documentElement.style.setProperty('--theme', c);
+document.documentElement.style.setProperty('--theme-shadow', c+'55');
+}
+
+// ===== 校准 =====
+function calibrate(){
+var s = parseInt(document.getElementById('cal-lb').value);
+var m = parseInt(document.getElementById('cal-min').value)||0;
+var sec = parseInt(document.getElementById('cal-sec').value)||0;
+if(isNaN(s)||s<0||s>25){ showToast('⚠️ 0~25'); return; }
+state.stamina = s;
+state.lastUpdate = Date.now() - ((30*60 - m*60 - sec)*1000);
+updateDisplay(); saveState();
+showToast('🔧 '+T('toast_calib'));
+}
+
+// ===== 导入导出 =====
+function exportData(){
+var blob = new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
+var a = document.createElement('a');
+a.href = URL.createObjectURL(blob);
+a.download = 'psekai_lb_backup.json';
+a.click();
+showToast('📤 '+T('toast_export'));
+}
+
+function importData(e){
+var file = e.target.files[0];
+if(!file) return;
+var reader = new FileReader();
+reader.onload = function(ev){
+try{
+var d = JSON.parse(ev.target.result);
+state = d;
+saveState(); recalcLB(); applyLang();
+document.getElementById('set-remind').checked = state.settings.remind;
+document.getElementById('set-precheck').checked = state.settings.precheck;
+togglePreCheck();
+showToast('📥 '+T('toast_import'));
+}catch(err){ showToast('⚠️ '+T('toast_import_err')); }};
+reader.readAsText(file);
+e.target.value = '';
+}
+
+// ===== 语言 =====
+function changeLang(){
+state.settings.lang = document.getElementById('lang-select').value;
+saveState();
+applyLang();
+}
+
+function applyLang(){
+langIdx = LANG_IDX[state.settings.lang] || 0;
+L = I18N[state.settings.lang] || I18N.meme;
+document.getElementById('t-panel-checkin').textContent = T('panel_checkin');
+document.getElementById('t-panel-cal').textContent = T('panel_cal');
+document.getElementById('t-panel-data').textContent = T('panel_data');
+document.getElementById('t-panel-set').textContent = T('panel_set');
+document.getElementById('t-cost-label').textContent = T('cost_label');
+document.getElementById('t-delay-title').textContent = T('delay_title');
+document.getElementById('t-delay-hint').textContent = T('delay_hint');
+document.getElementById('t-drink-title').textContent = T('drink_title');
+document.getElementById('t-drink-s').textContent = T('drink_s');
+document.getElementById('t-drink-s-desc').textContent = T('drink_s_desc');
+document.getElementById('t-drink-l').textContent = T('drink_l');
+document.getElementById('t-drink-l-desc').textContent = T('drink_l_desc');
+document.getElementById('t-checkin-btn').textContent = T('checkin_btn');
+document.getElementById('t-remind').textContent = T('remind');
+document.getElementById('t-remind-sub').textContent = T('remind_sub');
+document.getElementById('t-precheck').textContent = T('precheck');
+document.getElementById('t-precheck-sub').textContent = T('precheck_sub');
+document.getElementById('t-theme-title').textContent = T('theme_title');
+document.getElementById('t-theme-hint').textContent = T('theme_hint');
+document.getElementById('t-calib-title').textContent = T('calib_title');
+document.getElementById('t-calib-hint').textContent = T('calib_hint');
+document.getElementById('t-calib-cur').textContent = T('calib_cur');
+document.getElementById('t-calib-next').textContent = T('calib_next');
+document.getElementById('t-calib-btn').textContent = T('calib_btn');
+document.getElementById('t-lang-label').textContent = T('lang');
+document.getElementById('t-export').textContent = T('export_btn');
+document.getElementById('t-import').textContent = T('import_btn');
+document.getElementById('lang-select').value = state.settings.lang;
+updateNotifStatus();
+buildThemes();
+renderCalendar();
+updateCostUI();
+tick();
+}
+// ===== Toast =====
+function showToast(msg){
+var t = document.getElementById('toast');
+t.textContent = msg;
+t.classList.add('show');
+setTimeout(function(){ t.classList.remove('show'); }, 2500);
+}
+
+// ===== 滑块拖动 =====
+function initCostSlider(){
+updateCostUI();
+var track = document.getElementById('cost-track');
+var dragging = false;
+function setX(cx){
+var r = track.getBoundingClientRect();
+var x = Math.max(0, Math.min(cx - r.left, r.width));
+costVal = Math.round(1 + (x/r.width)*9);
+updateCostUI();
+}
+track.addEventListener('mousedown', function(e){ dragging=true; setX(e.clientX); e.preventDefault(); });
+document.addEventListener('mousemove', function(e){ if(dragging) setX(e.clientX); });
+document.addEventListener('mouseup', function(){ dragging=false; });
+track.addEventListener('touchstart', function(e){ dragging=true; setX(e.touches[0].clientX); }, {passive:true});
+document.addEventListener('touchmove', function(e){ if(dragging) setX(e.touches[0].clientX); }, {passive:true});
+document.addEventListener('touchend', function(){ dragging=false; });
+}
+
+// ===== 初始化 =====
+function init(){
+loadState();
+recalcLB();
+document.getElementById('set-remind').checked = state.settings.remind;
+document.getElementById('set-precheck').checked = state.settings.precheck;
+togglePreCheck();
+initCostSlider();
+var now = new Date();
+calYear = now.getFullYear();
+calMonth = now.getMonth();
+applyLang();
+setInterval(tick, 1000);
+}
+
+init();
+</script>
+</body>
+</html>
