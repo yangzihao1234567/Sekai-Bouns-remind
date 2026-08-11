@@ -3,6 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#39C5BB">
 <title>世界计划多彩舞台 feat. 初音ミク · Live Bonus 计算器</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -45,9 +47,9 @@ body{font-family:'Microsoft YaHei','黑体',sans-serif;background:linear-gradien
 .drink-row{display:flex;align-items:center;justify-content:space-between;background:#fff;border-radius:12px;padding:14px 18px;margin-bottom:10px;box-shadow:0 2px 6px rgba(0,0,0,.04)}
 .drink-info{display:flex;flex-direction:column}
 .drink-name{font-size:13px;font-weight:bold;color:#4A4A6A;font-family:'黑体',sans-serif}
-.drink-desc{font-size:12px;color:#999}
-.drink-controls{display:flex;align-items:center;gap:12px}
-.drink-count{font-size:24px;font-weight:bold;color:#FF6B9D;min-width:36px;text-align:center;font-family:'黑体',sans-serif}.drink-btn{width:36px;height:36px;border-radius:10px;border:2px solid #e0e0e0;background:#fff;font-size:20px;color:#4A4A6A;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;font-weight:bold;user-select:none}
+.drink-desc{font-size:12px;color:#999}.drink-controls{display:flex;align-items:center;gap:12px}
+.drink-count{font-size:24px;font-weight:bold;color:#FF6B9D;min-width:36px;text-align:center;font-family:'黑体',sans-serif}
+.drink-btn{width:36px;height:36px;border-radius:10px;border:2px solid #e0e0e0;background:#fff;font-size:20px;color:#4A4A6A;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s;font-weight:bold;user-select:none}
 .drink-btn:hover{background:#f5f5f5;transform:scale(1.08)}
 .drink-btn:active{transform:scale(.92)}
 .action-btn{width:100%;padding:14px;border:none;border-radius:25px;font-size:18px;font-weight:bold;cursor:pointer;transition:all .3s;font-family:'黑体',sans-serif;color:#fff;background:var(--theme);box-shadow:0 4px 8px var(--theme-shadow)}
@@ -94,9 +96,9 @@ body{font-family:'Microsoft YaHei','黑体',sans-serif;background:linear-gradien
 .theme-group-label{font-size:12px;color:#999;margin:10px 0 4px;font-family:'黑体',sans-serif;font-weight:bold}
 .sub-section{background:#fff;border-radius:12px;padding:16px;margin-top:12px;box-shadow:0 2px 6px rgba(0,0,0,.04)}
 .pre-checkin-section{transition:all .3s;overflow:hidden;max-height:200px;opacity:1}
-.pre-checkin-section.hidden{max-height:0!important;opacity:0;margin:0;padding:0}
-.data-btns{display:flex;gap:10px}
-.data-btns .action-btn{flex:1}.toast{position:fixed;top:20px;left:50%;transform:translateX(-50%) translateY(-100px);background:#4A4A6A;color:#fff;padding:12px 24px;border-radius:25px;font-size:15px;font-family:'黑体',sans-serif;z-index:999;transition:transform .4s ease;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+.pre-checkin-section.hidden{max-height:0!important;opacity:0;margin:0;padding:0}.data-btns{display:flex;gap:10px}
+.data-btns .action-btn{flex:1}
+.toast{position:fixed;top:20px;left:50%;transform:translateX(-50%) translateY(-100px);background:#4A4A6A;color:#fff;padding:12px 24px;border-radius:25px;font-size:15px;font-family:'黑体',sans-serif;z-index:999;transition:transform .4s ease;box-shadow:0 4px 12px rgba(0,0,0,.2)}
 .toast.show{transform:translateX(-50%) translateY(0)}
 .lang-select{padding:8px 12px;border:2px solid #e0e0e0;border-radius:10px;font-size:14px;font-family:'黑体',sans-serif;color:#4A4A6A;background:#fff;cursor:pointer;outline:none}
 .notif-status{font-size:11px;margin-top:4px;padding:3px 8px;border-radius:8px;display:inline-block}
@@ -143,9 +145,9 @@ body{font-family:'Microsoft YaHei','黑体',sans-serif;background:linear-gradien
 <span style="color:#FF6B9D;font-weight:bold;font-size:18px">:</span>
 <input type="text" class="text-input small" id="delay-sec" placeholder="ss" maxlength="2">
 </div>
-</div>
-<div class="section-title" id="t-drink-title"></div>
-<div class="drink-row"><div class="drink-info"><span class="drink-name" id="t-drink-s"></span><span class="drink-desc" id="t-drink-s-desc"></span></div>
+</div><div class="section-title" id="t-drink-title"></div>
+<div class="drink-row">
+<div class="drink-info"><span class="drink-name" id="t-drink-s"></span><span class="drink-desc" id="t-drink-s-desc"></span></div>
 <div class="drink-controls">
 <button class="drink-btn" onclick="adjDrink('small',-1)">−</button>
 <span class="drink-count" id="drink-small">0</span>
@@ -160,6 +162,15 @@ body{font-family:'Microsoft YaHei','黑体',sans-serif;background:linear-gradien
 <button class="drink-btn" onclick="adjDrink('large',1)">+</button>
 </div>
 </div>
+<div class="drink-row">
+<div class="drink-info"><span class="drink-name" id="t-ad"></span><span class="drink-desc" id="t-ad-desc"></span></div>
+<div class="drink-controls">
+<button class="drink-btn" onclick="adjDrink('ad',-1)">−</button>
+<span class="drink-count" id="drink-ad">0</span>
+<button class="drink-btn" onclick="adjDrink('ad',1)">+</button>
+</div>
+</div>
+<div class="hint" id="t-ad-hint" style="margin-bottom:12px"></div>
 <button class="action-btn" id="t-checkin-btn" onclick="doCheckin()"></button>
 </div>
 </div>
@@ -183,8 +194,7 @@ body{font-family:'Microsoft YaHei','黑体',sans-serif;background:linear-gradien
 <div class="data-btns">
 <button class="action-btn secondary" onclick="exportData()" id="t-export"></button>
 <button class="action-btn secondary" onclick="document.getElementById('import-file').click()" id="t-import"></button>
-</div>
-<input type="file" id="import-file" accept=".json" style="display:none" onchange="importData(event)">
+</div><input type="file" id="import-file" accept=".json" style="display:none" onchange="importData(event)">
 </div>
 </div>
 
@@ -194,7 +204,8 @@ body{font-family:'Microsoft YaHei','黑体',sans-serif;background:linear-gradien
 <div class="setting-item">
 <div><div class="setting-label" id="t-lang-label"></div></div>
 <select class="lang-select" id="lang-select" onchange="changeLang()">
-<option value="meme">梗多中文</option><option value="colloquial">通俗易懂</option>
+<option value="meme">梗多中文</option>
+<option value="colloquial">通俗易懂</option>
 <option value="zh-cn">简体中文</option>
 <option value="zh-tw">繁體中文</option>
 <option value="ja">日本語</option>
@@ -219,7 +230,7 @@ body{font-family:'Microsoft YaHei','黑体',sans-serif;background:linear-gradien
 <div class="section-title" id="t-calib-title"></div>
 <div class="sub-section">
 <div class="hint" style="margin-bottom:10px" id="t-calib-hint"></div>
-<div class="input-row"><label id="t-calib-cur"></label><input type="number" class="text-input small" id="cal-lb" min="0" max="25" placeholder="25"></div>
+<div class="input-row"><label id="t-calib-cur"></label><input type="number" class="text-input small" id="cal-lb" min="0" placeholder="25"></div>
 <div class="input-row"><label id="t-calib-next"></label><input type="text" class="text-input small" id="cal-min" placeholder="mm" maxlength="2"><span style="color:#FF6B9D;font-weight:bold;font-size:18px">:</span><input type="text" class="text-input small" id="cal-sec" placeholder="ss" maxlength="2"></div>
 <button class="action-btn" style="margin-top:10px" id="t-calib-btn" onclick="calibrate()"></button>
 </div>
@@ -229,13 +240,10 @@ body{font-family:'Microsoft YaHei','黑体',sans-serif;background:linear-gradien
 <div class="toast" id="toast"></div>
 
 <script>
-// ===== 全局变量 =====
 var CHARS, GROUP_NAMES, LANG_IDX, I18N;
-var state, costVal, drinkSmall, drinkLarge, calYear, calMonth;
-var L, langIdx;
-
-// ===== 角色数据 =====
-CHARS = [
+var state, costVal, drinkSmall, drinkLarge, drinkAd, calYear, calMonth;
+var L, langIdx, swReg;
+CHARS=[
 {name:['miku','miku','初音ミク','初音未来','初音未來','Hatsune Miku'],color:'#39C5BB',g:0},
 {name:['rin','rin','鏡音リン','镜音铃','鏡音鈴','Kagamine Rin'],color:'#FFA500',g:0},
 {name:['len','len','鏡音レン','镜音连','鏡音連','Kagamine Len'],color:'#FFE211',g:0},
@@ -243,7 +251,8 @@ CHARS = [
 {name:['meiko','meiko','MEIKO','MEIKO','MEIKO','MEIKO'],color:'#D80000',g:0},
 {name:['kaito','kaito','KAITO','KAITO','KAITO','KAITO'],color:'#0000FF',g:0},
 {name:['ichika','ichika','星乃一歌','星乃一歌','星乃一歌','Hoshino Ichika'],color:'#33AAEE',g:1},
-{name:['saki','saki','天馬咲希','天马咲希','天馬咲希','Tenma Saki'],color:'#FFDD44',g:1},{name:['honami','honami','望月穂波','望月穗波','望月穗波','Mochizuki Honami'],color:'#EE6666',g:1},
+{name:['saki','saki','天馬咲希','天马咲希','天馬咲希','Tenma Saki'],color:'#FFDD44',g:1},
+{name:['honami','honami','望月穂波','望月穗波','望月穗波','Mochizuki Honami'],color:'#EE6666',g:1},
 {name:['shiho','shiho','日野森志歩','日野森志步','日野森志步','Hinomori Shiho'],color:'#BBDD22',g:1},
 {name:['mnr','mnr','花里みのり','花里实乃理','花里實乃理','Hanasato Minori'],color:'#FFCCAA',g:2},
 {name:['haruka','haruka','桐谷遥','桐谷遥','桐谷遙','Kiritani Haruka'],color:'#99CCFF',g:2},
@@ -262,8 +271,7 @@ CHARS = [
 {name:['ena','ena','東雲絵名','东云绘名','東雲繪名','Shinonome Ena'],color:'#CCAA88',g:5},
 {name:['mzk','mzk','暁山瑞希','晓山瑞希','曉山瑞希','Akiyama Mizuki'],color:'#DDAACC',g:5}
 ];
-
-GROUP_NAMES = [
+GROUP_NAMES=[
 ['V家歌姬','V家歌姬','バーチャル・シンガー','虚拟歌手','虛擬歌手','Virtual Singer'],
 ['狮雨/星绊','Leo/need','Leo/need','Leo/need','Leo/need','Leo/need'],
 ['萌萌飞跃少女团','MORE MORE JUMP!','MORE MORE JUMP!','MORE MORE JUMP!','MORE MORE JUMP!','MORE MORE JUMP!'],
@@ -271,469 +279,392 @@ GROUP_NAMES = [
 ['奇幻仙境演出秀','Wonderlands×Showtime','Wonderlands×Showtime','Wonderlands×Showtime','Wonderlands×Showtime','Wonderlands×Showtime'],
 ['25时夜音见','25时','25時、ナイトコードで。','25时，在Night Code中。','25時，在Night Code中。','25-ji, Nightcord de.']
 ];
+LANG_IDX={meme:0,colloquial:1,ja:2,'zh-cn':3,'zh-tw':4,en:5};
 
-LANG_IDX = {meme:0, colloquial:1, ja:2, 'zh-cn':3, 'zh-tw':4, en:5};
-
-// ===== 多语言 =====
-I18N = {
-meme: {
-panel_checkin:'⚡ 打卡', panel_cal:'📅 日历', panel_data:'💾 数据', panel_set:'⚙️ 设置',
-cost_label:'消耗火', cost_unit:'火',
-delay_title:'延迟时间（选填）',
-delay_hint:'打之前打卡用的。比如要打两把🦐就填 10、03:00',
-drink_title:'火罐', drink_s:'小火罐', drink_s_desc:'回 1 火', drink_l:'大火罐', drink_l_desc:'回 10 火',
+I18N={
+meme:{
+panel_checkin:'⚡ 打卡',panel_cal:'📅 日历',panel_data:'💾 数据',panel_set:'⚙️ 设置',
+cost_label:'消耗火',cost_unit:'火',
+delay_title:'延迟时间（选填）',delay_hint:'打之前打卡用的。比如要打两把🦐就填 10、03:00',
+drink_title:'回复道具',drink_s:'小火罐',drink_s_desc:'回 1 火',drink_l:'大火罐',drink_l_desc:'回 10 火',
+ad_name:'看广告',ad_desc:'回 5 火',ad_hint:'国服以外地区可用，每日限2次',
 checkin_btn:'✅ 打卡',
-timer_full:'火满了！', timer_next:'下次回火: ',
-cal_none:'没打', cal_checked:'打了', cal_good:'浪费少',
-remind:'提醒功能', remind_sub:'部署到服务器后可用（PC/安卓）',
-precheck:'提前打卡', precheck_sub:'关了就不显示延迟时间',
-theme_title:'主题色', theme_hint:'选喜欢的角色，默认miku',
-calib_title:'校准', calib_hint:'用久了可能不准', calib_cur:'当前火', calib_next:'距下次回火', calib_btn:'🔧 校准',
-lang:'语言', export_btn:'📤 导出', import_btn:'📥 导入',
-toast_success:'打卡成功！', toast_fail:'火不够！现在 ', toast_need:' 需要 ',
-toast_calib:'校准完成！', toast_export:'导出成功', toast_import:'导入成功', toast_import_err:'文件不对啊',
-notif_title:'🔥 火回满了！', notif_body:'火满了快去用！', notif_recover:'🔥 回火了', notif_recover_body:'火+1 当前',notif_granted:'通知已开启 ✓', notif_denied:'通知被拒绝 ✗', notif_default:'点开关请求权限',
-month_fmt: function(y,m){return y+'年'+(m+1)+'月';}
+timer_full:'火满了！',timer_next:'下次回火: ',
+cal_none:'没打',cal_checked:'打了',cal_good:'浪费少',
+remind:'提醒功能',remind_sub:'开启后回火时推送通知',
+precheck:'提前打卡',precheck_sub:'关了就不显示延迟时间',theme_title:'主题色',theme_hint:'选喜欢的角色，默认miku',
+calib_title:'校准',calib_hint:'用久了可能不准',calib_cur:'当前火',calib_next:'距下次回火',calib_btn:'🔧 校准',
+lang:'语言',export_btn:'📤 导出',import_btn:'📥 导入',
+toast_success:'打卡成功！',toast_calib:'校准完成！',toast_export:'导出成功',toast_import:'导入成功',toast_import_err:'文件不对啊',
+notif_title:'🔥 火回满了！',notif_body:'火满了快去用！',notif_recover:'🔥 回火了',notif_recover_body:'火+1 当前',
+notif_granted:'通知已开启 ✓',notif_denied:'通知被拒绝 ✗',notif_default:'点开关请求权限',notif_na:'浏览器不支持通知',
+month_fmt:function(y,m){return y+'年'+(m+1)+'月';}
 },
-colloquial: {
-panel_checkin:'⚡ 打卡', panel_cal:'📅 日历', panel_data:'💾 数据', panel_set:'⚙️ 设置',
-cost_label:'消耗火', cost_unit:'火',
-delay_title:'延迟时间（选填）',
-delay_hint:'打之前打卡用的。比如要打两把"龙虾"就填 10、03:00',
-drink_title:'火罐', drink_s:'小火罐', drink_s_desc:'回 1 火', drink_l:'大火罐', drink_l_desc:'回 10 火',
+colloquial:{
+panel_checkin:'⚡ 打卡',panel_cal:'📅 日历',panel_data:'💾 数据',panel_set:'⚙️ 设置',
+cost_label:'消耗火',cost_unit:'火',
+delay_title:'延迟时间（选填）',delay_hint:'打之前打卡用的。比如要打两把"龙虾"就填 10、03:00',
+drink_title:'回复道具',drink_s:'小火罐',drink_s_desc:'回 1 火',drink_l:'大火罐',drink_l_desc:'回 10 火',
+ad_name:'看广告',ad_desc:'回 5 火',ad_hint:'国服以外地区可用，每日限2次',
 checkin_btn:'✅ 打卡',
-timer_full:'火满了！', timer_next:'下次回火: ',
-cal_none:'没打', cal_checked:'打了', cal_good:'浪费少',
-remind:'提醒功能', remind_sub:'部署到服务器后可用（PC/安卓）',
-precheck:'提前打卡', precheck_sub:'关了就不显示延迟时间',
-theme_title:'主题色', theme_hint:'选喜欢的角色，默认miku',
-calib_title:'校准', calib_hint:'用久了可能不准', calib_cur:'当前火', calib_next:'距下次回火', calib_btn:'🔧 校准',
-lang:'语言', export_btn:'📤 导出', import_btn:'📥 导入',
-toast_success:'打卡成功！', toast_fail:'火不够！现在 ', toast_need:' 需要 ',
-toast_calib:'校准完成！', toast_export:'导出成功', toast_import:'导入成功', toast_import_err:'文件不对啊',
-notif_title:'🔥 火回满了！', notif_body:'火满了快去用！', notif_recover:'🔥 回火了', notif_recover_body:'火+1 当前',
-notif_granted:'通知已开启 ✓', notif_denied:'通知被拒绝 ✗', notif_default:'点开关请求权限',
-month_fmt: function(y,m){return y+'年'+(m+1)+'月';}
+timer_full:'火满了！',timer_next:'下次回火: ',
+cal_none:'没打',cal_checked:'打了',cal_good:'浪费少',
+remind:'提醒功能',remind_sub:'开启后回火时推送通知',
+precheck:'提前打卡',precheck_sub:'关了就不显示延迟时间',
+theme_title:'主题色',theme_hint:'选喜欢的角色，默认miku',
+calib_title:'校准',calib_hint:'用久了可能不准',calib_cur:'当前火',calib_next:'距下次回火',calib_btn:'🔧 校准',
+lang:'语言',export_btn:'📤 导出',import_btn:'📥 导入',
+toast_success:'打卡成功！',toast_calib:'校准完成！',toast_export:'导出成功',toast_import:'导入成功',toast_import_err:'文件不对啊',
+notif_title:'🔥 火回满了！',notif_body:'火满了快去用！',notif_recover:'🔥 回火了',notif_recover_body:'火+1 当前',
+notif_granted:'通知已开启 ✓',notif_denied:'通知被拒绝 ✗',notif_default:'点开关请求权限',notif_na:'浏览器不支持通知',
+month_fmt:function(y,m){return y+'年'+(m+1)+'月';}
 },
-'zh-cn': {
-panel_checkin:'⚡ 打卡', panel_cal:'📅 日历', panel_data:'💾 数据', panel_set:'⚙️ 设置',
-cost_label:'消耗 Live Bonus', cost_unit:'Live Bonus',
-delay_title:'延迟时间（选填）',
-delay_hint:'消耗前打卡时使用。例如打两把「孑然妒火」则填 10、03:00',
-drink_title:'体力饮料', drink_s:'体力饮料（小）', drink_s_desc:'回复 1', drink_l:'体力饮料（大）', drink_l_desc:'回复 10',
+'zh-cn':{
+panel_checkin:'⚡ 打卡',panel_cal:'📅 日历',panel_data:'💾 数据',panel_set:'⚙️ 设置',
+cost_label:'消耗 Live Bonus',cost_unit:'Live Bonus',
+delay_title:'延迟时间（选填）',delay_hint:'消耗前打卡时使用。例如打两把「孑然炉火」则填 10、03:00',
+drink_title:'体力饮料',drink_s:'体力饮料（小）',drink_s_desc:'回复 1',drink_l:'体力饮料（大）',drink_l_desc:'回复 10',
+ad_name:'观看广告',ad_desc:'回复 5',ad_hint:'国服以外地区可用，每日限2次',
 checkin_btn:'✅ 打卡',
-timer_full:'Live Bonus 已满', timer_next:'下次回复: ',
-cal_none:'未打卡', cal_checked:'已打卡', cal_good:'浪费<5',
-remind:'提醒功能', remind_sub:'部署到服务器后可用（PC/安卓）',
-precheck:'提前打卡', precheck_sub:'关闭后隐藏延迟时间选项',
-theme_title:'主题色设置', theme_hint:'选择角色，默认为初音未来',
-calib_title:'校准', calib_hint:'长时间使用后数据可能不准', calib_cur:'当前 Live Bonus', calib_next:'距下次回复', calib_btn:'🔧 校准',
-lang:'语言', export_btn:'📤 导出', import_btn:'📥 导入',
-toast_success:'打卡成功！', toast_fail:'Live Bonus 不足！当前 ', toast_need:'，需要 ',
-toast_calib:'校准完成！', toast_export:'导出成功', toast_import:'导入成功', toast_import_err:'文件格式错误',
-notif_title:'Live Bonus 已回满', notif_body:'快去使用吧！', notif_recover:'Live Bonus +1', notif_recover_body:'当前: ',
-notif_granted:'通知已开启 ✓', notif_denied:'通知被拒绝 ✗', notif_default:'点开关请求权限',
-month_fmt: function(y,m){return y+'年'+(m+1)+'月';}
+timer_full:'Live Bonus 已满',timer_next:'下次回复: ',
+cal_none:'未打卡',cal_checked:'已打卡',cal_good:'浪费<5',
+remind:'提醒功能',remind_sub:'开启后回复时推送通知',
+precheck:'提前打卡',precheck_sub:'关闭后隐藏延迟时间选项',
+theme_title:'主题色设置',theme_hint:'选择角色，默认为初音未来',
+calib_title:'校准',calib_hint:'长时间使用后数据可能不准',calib_cur:'当前 Live Bonus',calib_next:'距下次回复',calib_btn:'🔧 校准',
+lang:'语言',export_btn:'📤 导出',import_btn:'📥 导入',
+toast_success:'打卡成功！',toast_calib:'校准完成！',toast_export:'导出成功',toast_import:'导入成功',toast_import_err:'文件格式错误',
+notif_title:'Live Bonus 已回满',notif_body:'快去使用吧！',notif_recover:'Live Bonus +1',notif_recover_body:'当前: ',
+notif_granted:'通知已开启 ✓',notif_denied:'通知被拒绝 ✗',notif_default:'点开关请求权限',notif_na:'浏览器不支持通知',
+month_fmt:function(y,m){return y+'年'+(m+1)+'月';}
 },
-'zh-tw': {
-panel_checkin:'⚡ 打卡', panel_cal:'📅 日曆', panel_data:'💾 數據', panel_set:'⚙️ 設定',
-cost_label:'消耗 Live Bonus', cost_unit:'Live Bonus',
-delay_title:'延遲時間（選填）',
-delay_hint:'消耗前打卡時使用。例如打兩把「孑然爐火」則填 10、03:00',
-drink_title:'體力飲料', drink_s:'體力飲料（小）', drink_s_desc:'回復 1', drink_l:'體力飲料（大）', drink_l_desc:'回復 10',
-checkin_btn:'✅ 打卡',timer_full:'Live Bonus 已滿', timer_next:'下次回復: ',
-cal_none:'未打卡', cal_checked:'已打卡', cal_good:'浪費<5',
-remind:'提醒功能', remind_sub:'部署到伺服器後可用（PC/安卓）',
-precheck:'提前打卡', precheck_sub:'關閉後隱藏延遲時間選項',
-theme_title:'主題色設定', theme_hint:'選擇角色，預設為初音未來',
-calib_title:'校準', calib_hint:'長時間使用後數據可能不準', calib_cur:'當前 Live Bonus', calib_next:'距下次回復', calib_btn:'🔧 校準',
-lang:'語言', export_btn:'📤 匯出', import_btn:'📥 匯入',
-toast_success:'打卡成功！', toast_fail:'Live Bonus 不足！當前 ', toast_need:'，需要 ',
-toast_calib:'校準完成！', toast_export:'匯出成功', toast_import:'匯入成功', toast_import_err:'檔案格式錯誤',
-notif_title:'Live Bonus 已回滿', notif_body:'快去使用吧！', notif_recover:'Live Bonus +1', notif_recover_body:'當前: ',
-notif_granted:'通知已開啟 ✓', notif_denied:'通知被拒絕 ✗', notif_default:'點開關請求權限',
-month_fmt: function(y,m){return y+'年'+(m+1)+'月';}
+'zh-tw':{
+panel_checkin:'⚡ 打卡',panel_cal:'📅 日曆',panel_data:'💾 數據',panel_set:'⚙️ 設定',
+cost_label:'消耗 Live Bonus',cost_unit:'Live Bonus',
+delay_title:'延遲時間（選填）',delay_hint:'消耗前打卡時使用。例如打兩把「孑然爐火」則填 10、03:00',drink_title:'體力飲料',drink_s:'體力飲料（小）',drink_s_desc:'回復 1',drink_l:'體力飲料（大）',drink_l_desc:'回復 10',
+ad_name:'觀看廣告',ad_desc:'回復 5',ad_hint:'國服以外地區可用，每日限2次',
+checkin_btn:'✅ 打卡',
+timer_full:'Live Bonus 已滿',timer_next:'下次回復: ',
+cal_none:'未打卡',cal_checked:'已打卡',cal_good:'浪費<5',
+remind:'提醒功能',remind_sub:'開啟後回復時推送通知',
+precheck:'提前打卡',precheck_sub:'關閉後隱藏延遲時間選項',
+theme_title:'主題色設定',theme_hint:'選擇角色，預設為初音未來',
+calib_title:'校準',calib_hint:'長時間使用後數據可能不準',calib_cur:'當前 Live Bonus',calib_next:'距下次回復',calib_btn:'🔧 校準',
+lang:'語言',export_btn:'📤 匯出',import_btn:'📥 匯入',
+toast_success:'打卡成功！',toast_calib:'校準完成！',toast_export:'匯出成功',toast_import:'匯入成功',toast_import_err:'檔案格式錯誤',
+notif_title:'Live Bonus 已回滿',notif_body:'快去使用吧！',notif_recover:'Live Bonus +1',notif_recover_body:'當前: ',
+notif_granted:'通知已開啟 ✓',notif_denied:'通知被拒絕 ✗',notif_default:'點開關請求權限',notif_na:'瀏覽器不支持通知',
+month_fmt:function(y,m){return y+'年'+(m+1)+'月';}
 },
-ja: {
-panel_checkin:'⚡ チェックイン', panel_cal:'📅 カレンダー', panel_data:'💾 データ', panel_set:'⚙️ 設定',
-cost_label:'ライブボーナス消費', cost_unit:'LB',
-delay_title:'遅延時間（任意）',
-delay_hint:'例：「独りんぼエンヴィー」2回なら 10、03:00',
-drink_title:'LBドリンク', drink_s:'ドリンク（小）', drink_s_desc:'1 回復', drink_l:'ドリンク（大）', drink_l_desc:'10 回復',
+ja:{
+panel_checkin:'⚡ チェックイン',panel_cal:'📅 カレンダー',panel_data:'💾 データ',panel_set:'⚙️ 設定',
+cost_label:'ライブボーナス消費',cost_unit:'LB',
+delay_title:'遅延時間（任意）',delay_hint:'例：「独りんぼエンヴィー」2回なら 10、03:00',
+drink_title:'LBドリンク',drink_s:'ドリンク（小）',drink_s_desc:'1 回復',drink_l:'ドリンク（大）',drink_l_desc:'10 回復',
+ad_name:'CM視聴',ad_desc:'5 回復',ad_hint:'中国版以外、1日2回まで',
 checkin_btn:'✅ チェックイン',
-timer_full:'LB満タン', timer_next:'次回回復: ',
-cal_none:'未', cal_checked:'済', cal_good:'浪費<5',
-remind:'リマインダー', remind_sub:'サーバーデプロイ後に利用可能（PC/Android）',
-precheck:'事前チェックイン', precheck_sub:'オフで遅延時間を非表示',
-theme_title:'テーマカラー', theme_hint:'デフォルトは初音ミク',
-calib_title:'キャリブレーション', calib_hint:'長時間使用後に不正確になる場合あり', calib_cur:'現在のLB', calib_next:'次回回復まで', calib_btn:'🔧 実行',
-lang:'言語', export_btn:'📤 出力', import_btn:'📥 入力',
-toast_success:'チェックイン完了！', toast_fail:'LB不足！現在 ', toast_need:'、必要 ',
-toast_calib:'完了！', toast_export:'出力完了', toast_import:'入力完了', toast_import_err:'形式エラー',
-notif_title:'LB満タン！', notif_body:'使いに行きましょう！', notif_recover:'LB +1', notif_recover_body:'現在: ',
-notif_granted:'通知許可済み ✓', notif_denied:'通知拒否 ✗', notif_default:'スイッチで許可',
-month_fmt: function(y,m){return y+'年'+(m+1)+'月';}
+timer_full:'LB満タン',timer_next:'次回回復: ',
+cal_none:'未',cal_checked:'済',cal_good:'浪費<5',
+remind:'リマインダー',remind_sub:'回復時に通知を送信',
+precheck:'事前チェックイン',precheck_sub:'オフで遅延時間を非表示',
+theme_title:'テーマカラー',theme_hint:'デフォルトは初音ミク',
+calib_title:'キャリブレーション',calib_hint:'長時間使用後に不正確になる場合あり',calib_cur:'現在のLB',calib_next:'次回回復まで',calib_btn:'🔧 実行',
+lang:'言語',export_btn:'📤 出力',import_btn:'📥 入力',
+toast_success:'チェックイン完了！',toast_calib:'完了！',toast_export:'出力完了',toast_import:'入力完了',toast_import_err:'形式エラー',
+notif_title:'LB満タン！',notif_body:'使いに行きましょう！',notif_recover:'LB +1',notif_recover_body:'現在: ',
+notif_granted:'通知許可済み ✓',notif_denied:'通知拒否 ✗',notif_default:'スイッチで許可',notif_na:'通知非対応',
+month_fmt:function(y,m){return y+'年'+(m+1)+'月';}
 },
-en: {
-panel_checkin:'⚡ Check-in', panel_cal:'📅 Calendar', panel_data:'💾 Data', panel_set:'⚙️ Settings',
-cost_label:'Live Bonus Cost', cost_unit:'LB',
-delay_title:'Delay Time (optional)',
-delay_hint:'E.g. 2x "Hitorinbo Envy" = 10, 03:00',
-drink_title:'LB Drinks', drink_s:'LB Drink (S)', drink_s_desc:'Recovers 1', drink_l:'LB Drink (L)', drink_l_desc:'Recovers 10',
+en:{
+panel_checkin:'⚡ Check-in',panel_cal:'📅 Calendar',panel_data:'💾 Data',panel_set:'⚙️ Settings',
+cost_label:'Live Bonus Cost',cost_unit:'LB',
+delay_title:'Delay Time (optional)',delay_hint:'E.g. 2x "Hitorinbo Envy" = 10, 03:00',
+drink_title:'LB Drinks',drink_s:'LB Drink (S)',drink_s_desc:'Recovers 1',drink_l:'LB Drink (L)',drink_l_desc:'Recovers 10',
+ad_name:'Watch Ad',ad_desc:'Recovers 5',ad_hint:'Outside CN server, 2/day max',
 checkin_btn:'✅ Check-in',
-timer_full:'LB Full', timer_next:'Next: ',
-cal_none:'No', cal_checked:'Done', cal_good:'Waste<5',
-remind:'Reminder', remind_sub:'Available after server deploy (PC/Android)',
-precheck:'Pre-check-in', precheck_sub:'Hide delay when off',
-theme_title:'Theme', theme_hint:'Default: Hatsune Miku',
-calib_title:'Calibration', calib_hint:'May drift over time', calib_cur:'Current LB', calib_next:'Next recovery', calib_btn:'🔧 Calibrate',
-lang:'Language', export_btn:'📤 Export', import_btn:'📥 Import',
-toast_success:'Done!', toast_fail:'Not enough! Current ', toast_need:', need ',
-toast_calib:'Calibrated!', toast_export:'Exported', toast_import:'Imported', toast_import_err:'Invalid file',
-notif_title:'LB Full!', notif_body:'Go use it!', notif_recover:'LB +1', notif_recover_body:'Current: ',notif_granted:'Granted ✓', notif_denied:'Denied ✗', notif_default:'Toggle to request',
-month_fmt: function(y,m){var n=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];return n[m]+' '+y;}
+timer_full:'LB Full',timer_next:'Next: ',
+cal_none:'No',cal_checked:'Done',cal_good:'Waste<5',
+remind:'Reminder',remind_sub:'Push notification on recovery',
+precheck:'Pre-check-in',precheck_sub:'Hide delay when off',
+theme_title:'Theme',theme_hint:'Default: Hatsune Miku',
+calib_title:'Calibration',calib_hint:'May drift over time',calib_cur:'Current LB',calib_next:'Next recovery',calib_btn:'🔧 Calibrate',
+lang:'Language',export_btn:'📤 Export',import_btn:'📥 Import',
+toast_success:'Done!',toast_calib:'Calibrated!',toast_export:'Exported',toast_import:'Imported',toast_import_err:'Invalid file',
+notif_title:'LB Full!',notif_body:'Go use it!',notif_recover:'LB +1',notif_recover_body:'Current: ',notif_granted:'Granted ✓',notif_denied:'Denied ✗',notif_default:'Toggle to request',notif_na:'Not supported',
+month_fmt:function(y,m){var n=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];return n[m]+' '+y;}
 }
 };
 
-// ===== 状态 =====
-state = {stamina:25, lastUpdate:Date.now(), history:{}, settings:{remind:false, precheck:true, theme:0, lang:'meme'}};
-costVal = 5;
-drinkSmall = 0;
-drinkLarge = 0;
-L = I18N.meme;
-langIdx = 0;
+state={stamina:25,lastUpdate:Date.now(),history:{},settings:{remind:false,precheck:true,theme:0,lang:'meme'}};
+costVal=5;drinkSmall=0;drinkLarge=0;drinkAd=0;
+L=I18N.meme;langIdx=0;swReg=null;
 
-function T(k){ return L[k] || k; }
+function T(k){return L[k]||k;}
+function saveState(){try{localStorage.setItem('psekai_lb8',JSON.stringify(state));}catch(e){}}
+function loadState(){try{var d=JSON.parse(localStorage.getItem('psekai_lb8'));if(d)state=d;}catch(e){}}
 
-// ===== localStorage =====
-function saveState(){ try{localStorage.setItem('psekai_lb6', JSON.stringify(state));}catch(e){} }
-function loadState(){ try{var d=JSON.parse(localStorage.getItem('psekai_lb6')); if(d){state=d;}}catch(e){} }
-
-// ===== 通知 =====
-function sendNotif(title, body){
-if(!state.settings.remind) return;
-if(typeof Notification === 'undefined') return;
-if(Notification.permission === 'granted'){
-try{ new Notification(title, {body:body}); }catch(e){}
+// ===== 通知（真实API）=====
+function initSW(){
+if('serviceWorker' in navigator){
+navigator.serviceWorker.register('./sw.js').then(function(r){swReg=r;}).catch(function(){});
 }
 }
-
+function sendNotif(title,body){
+if(!state.settings.remind)return;
+if(swReg&&'showNotification' in swReg){
+swReg.showNotification(title,{body:body});return;
+}
+if(typeof Notification!=='undefined'&&Notification.permission==='granted'){
+try{new Notification(title,{body:body});}catch(e){}
+}
+}
 function updateNotifStatus(){
-var el = document.getElementById('notif-status');
-if(typeof Notification === 'undefined'){ el.textContent='N/A'; el.className='notif-status notif-denied'; return; }
-var p = Notification.permission;
-if(p==='granted'){ el.textContent=T('notif_granted'); el.className='notif-status notif-granted'; }
-else if(p==='denied'){ el.textContent=T('notif_denied'); el.className='notif-status notif-denied'; }
-else { el.textContent=T('notif_default'); el.className='notif-status notif-default'; }
+var el=document.getElementById('notif-status');
+var hasAPI=('Notification' in window);
+var hasSW=('serviceWorker' in navigator);
+if(!hasAPI&&!hasSW){el.textContent=T('notif_na');el.className='notif-status notif-denied';return;}
+if(hasAPI){
+var p=Notification.permission;
+if(p==='granted'){el.textContent=T('notif_granted');el.className='notif-status notif-granted';}
+else if(p==='denied'){el.textContent=T('notif_denied');el.className='notif-status notif-denied';}
+else{el.textContent=T('notif_default');el.className='notif-status notif-default';}
+}else{
+el.textContent=T('notif_default');el.className='notif-status notif-default';
 }
-
+}
 function toggleReminder(){
-var cb = document.getElementById('set-remind');
+var cb=document.getElementById('set-remind');
 if(cb.checked){
-if(typeof Notification === 'undefined'){ cb.checked=false; return; }
-Notification.requestPermission().then(function(perm){
-if(perm==='granted'){ state.settings.remind=true; saveState(); updateNotifStatus(); sendNotif(T('notif_title'), T('notif_body')); }
-else { cb.checked=false; state.settings.remind=false; saveState(); updateNotifStatus(); }
-});
-} else { state.settings.remind=false; saveState(); updateNotifStatus(); }
+if(typeof Notification!=='undefined'){
+Notification.requestPermission().then(function(p){
+if(p==='granted'){state.settings.remind=true;saveState();updateNotifStatus();sendNotif(T('notif_title'),T('notif_body'));}
+else{cb.checked=false;state.settings.remind=false;saveState();updateNotifStatus();}
+});}else if(swReg){
+state.settings.remind=true;saveState();updateNotifStatus();sendNotif(T('notif_title'),T('notif_body'));
+}else{
+cb.checked=false;showToast('⚠️ '+T('notif_na'));
+}
+}else{state.settings.remind=false;saveState();updateNotifStatus();}
 }
 
-// ===== 体力计算 =====
-function recalcLB(){var now = Date.now();
-var elapsed = now - state.lastUpdate;
-var recovered = Math.floor(elapsed / 1800000);
-if(recovered > 0){
-var waste = Math.max(0, (state.stamina + recovered) - 25);
-if(waste > 0) addWaste(waste);
-var old = state.stamina;
-state.stamina = Math.min(25, state.stamina + recovered);
-state.lastUpdate += recovered * 1800000;
-if(state.settings.remind && state.stamina > old){
-sendNotif(T('notif_recover'), T('notif_recover_body') + state.stamina + '/25');
+// ===== 体力 =====
+function recalcLB(){
+var now=Date.now();var elapsed=now-state.lastUpdate;var recovered=Math.floor(elapsed/1800000);
+if(recovered>0){
+var waste=Math.max(0,(state.stamina+recovered)-25);
+if(waste>0)addWaste(waste);
+var old=state.stamina;
+state.stamina=Math.min(25,state.stamina+recovered);
+state.lastUpdate+=recovered*1800000;
+if(state.settings.remind&&state.stamina>old)sendNotif(T('notif_recover'),T('notif_recover_body')+state.stamina+'/25');
+if(state.settings.remind&&state.stamina>=25&&old<25)sendNotif(T('notif_title'),T('notif_body'));
 }
-if(state.settings.remind && state.stamina >= 25 && old < 25){
-sendNotif(T('notif_title'), T('notif_body'));
+updateDisplay();saveState();
 }
-}
-updateDisplay();
-saveState();
-}
-
-function addWaste(a){
-var k = todayKey();
-if(!state.history[k]) state.history[k] = {c:0, w:0};
-state.history[k].w += a;
-}
-
-function todayKey(){
-var d = new Date();
-return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-}
-
+function addWaste(a){var k=todayKey();if(!state.history[k])state.history[k]={c:0,w:0};state.history[k].w+=a;}
+function todayKey(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 function tick(){
-var now = Date.now();
-var elapsed = now - state.lastUpdate;
-if(elapsed >= 1800000){ recalcLB(); return; }
-var remain = 1800000 - elapsed;
-var m = Math.floor(remain/60000);
-var s = Math.floor((remain%60000)/1000);
-var timerEl = document.getElementById('lb-timer');
-if(state.stamina >= 25){ timerEl.textContent = T('timer_full'); }
-else { timerEl.textContent = T('timer_next') + String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0'); }
-document.getElementById('lb-display').textContent = state.stamina;
-document.getElementById('battery-fill').style.width = (state.stamina/25*100)+'%';
+var now=Date.now();var elapsed=now-state.lastUpdate;
+if(elapsed>=1800000){recalcLB();return;}
+var remain=1800000-elapsed;var m=Math.floor(remain/60000);var s=Math.floor((remain%60000)/1000);
+var el=document.getElementById('lb-timer');
+if(state.stamina>=25){el.textContent=T('timer_full');}
+else{el.textContent=T('timer_next')+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');}
+document.getElementById('lb-display').textContent=state.stamina;
+document.getElementById('battery-fill').style.width=Math.min(100,state.stamina/25*100)+'%';
 }
+function updateDisplay(){tick();}
 
-function updateDisplay(){ tick(); }
-
-// ===== 打卡 =====
-function adjCost(d){ costVal = Math.max(1, Math.min(10, costVal+d)); updateCostUI(); }
-function updateCostUI(){var pct = (costVal-1)/9*100;
-document.getElementById('cost-fill').style.width = pct+'%';
-document.getElementById('cost-thumb').style.left = pct+'%';
-document.getElementById('cost-value').textContent = costVal;
-document.getElementById('cost-label-text').textContent = costVal + ' ' + T('cost_unit');
+// ===== 打卡（先加后减，无上限，负数归0）=====
+function adjCost(d){costVal=Math.max(1,Math.min(10,costVal+d));updateCostUI();}
+function updateCostUI(){
+var pct=(costVal-1)/9*100;
+document.getElementById('cost-fill').style.width=pct+'%';
+document.getElementById('cost-thumb').style.left=pct+'%';
+document.getElementById('cost-value').textContent=costVal;
+document.getElementById('cost-label-text').textContent=costVal+' '+T('cost_unit');
 }
-
-function adjDrink(t, d){
-if(t==='small'){ drinkSmall=Math.max(0,drinkSmall+d); document.getElementById('drink-small').textContent=drinkSmall; }
-else { drinkLarge=Math.max(0,drinkLarge+d); document.getElementById('drink-large').textContent=drinkLarge; }
-}
-
-function doCheckin(){
+function adjDrink(t,d){
+if(t==='small'){drinkSmall=Math.max(0,drinkSmall+d);document.getElementById('drink-small').textContent=drinkSmall;}
+else if(t==='large'){drinkLarge=Math.max(0,drinkLarge+d);document.getElementById('drink-large').textContent=drinkLarge;}
+else if(t==='ad'){drinkAd=Math.max(0,Math.min(2,drinkAd+d));document.getElementById('drink-ad').textContent=drinkAd;}
+}function doCheckin(){
 recalcLB();
-var delayMs = 0;
+var delayMs=0;
 if(state.settings.precheck){
-var dm = parseInt(document.getElementById('delay-min').value)||0;
-var ds = parseInt(document.getElementById('delay-sec').value)||0;
-delayMs = (dm*60+ds)*1000;
+var dm=parseInt(document.getElementById('delay-min').value)||0;
+var ds=parseInt(document.getElementById('delay-sec').value)||0;
+delayMs=(dm*60+ds)*1000;
 }
-var eff = state.stamina;
-if(delayMs > 0) eff = Math.min(25, state.stamina + Math.floor(delayMs/1800000));
-if(eff < costVal){ showToast('⚠️ '+T('toast_fail')+eff+T('toast_need')+costVal); return; }
-state.stamina = Math.min(25, eff - costVal + drinkSmall + drinkLarge*10);
-state.lastUpdate = Date.now() + delayMs;
-var k = todayKey();
-if(!state.history[k]) state.history[k]={c:0,w:0};
-state.history[k].c++;
-drinkSmall=0; drinkLarge=0;
+var eff=state.stamina;
+if(delayMs>0)eff=Math.min(25,state.stamina+Math.floor(delayMs/1800000));
+var recover=drinkSmall*1+drinkLarge*10+drinkAd*5;
+var result=eff+recover-costVal;
+if(result<0)result=0;
+state.stamina=result;
+state.lastUpdate=Date.now()+delayMs;
+var k=todayKey();if(!state.history[k])state.history[k]={c:0,w:0};state.history[k].c++;
+drinkSmall=0;drinkLarge=0;drinkAd=0;
 document.getElementById('drink-small').textContent='0';
 document.getElementById('drink-large').textContent='0';
+document.getElementById('drink-ad').textContent='0';
 document.getElementById('delay-min').value='';
 document.getElementById('delay-sec').value='';
-updateDisplay(); renderCalendar(); saveState();
+updateDisplay();renderCalendar();saveState();
 showToast('✅ '+T('toast_success'));
 }
 
 // ===== 日历 =====
-function calNav(d){ calMonth+=d; if(calMonth<0){calMonth=11;calYear--;} if(calMonth>11){calMonth=0;calYear++;} renderCalendar(); }
-
+function calNav(d){calMonth+=d;if(calMonth<0){calMonth=11;calYear--;}if(calMonth>11){calMonth=0;calYear++;}renderCalendar();}
 function renderCalendar(){
-document.getElementById('cal-month').textContent = L.month_fmt(calYear, calMonth);
-var grid = document.getElementById('cal-grid');
-grid.innerHTML = '';
-var lang = state.settings.lang;
-var days;
-if (lang === 'en') {
-    days = ['Su','Mo','Tu','We','Th','Fr','Sa'];
-} else if (lang === 'ja') {
-    days = ['日','月','火','水','木','金','土'];
-} else {
-    days = ['日','一','二','三','四','五','六'];
-}
-for(var i=0;i<7;i++){ var h=document.createElement('div'); h.className='cal-header'; h.textContent=days[i]; grid.appendChild(h); }
-var first = new Date(calYear, calMonth, 1).getDay();
-var total = new Date(calYear, calMonth+1, 0).getDate();
-var tk = todayKey();
-for(var i=0;i<first;i++){ var e=document.createElement('div'); e.className='cal-day empty'; grid.appendChild(e); }for(var d=1;d<=total;d++){
-var key = calYear+'-'+String(calMonth+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
-var el = document.createElement('div');
-el.className = 'cal-day';
-el.textContent = d;
-var rec = state.history[key];
-if(rec && rec.c > 0){ el.classList.add(rec.w<5?'good':'checked'); }
-else { el.classList.add('none'); }
-if(key===tk) el.classList.add('today');
+document.getElementById('cal-month').textContent=L.month_fmt(calYear,calMonth);
+var grid=document.getElementById('cal-grid');grid.innerHTML='';
+var days=(state.settings.lang==='en')?['Su','Mo','Tu','We','Th','Fr','Sa']:['日','一','二','三','四','五','六'];
+var i,d;
+for(i=0;i<7;i++){var h=document.createElement('div');h.className='cal-header';h.textContent=days[i];grid.appendChild(h);}
+var first=new Date(calYear,calMonth,1).getDay();
+var total=new Date(calYear,calMonth+1,0).getDate();
+var tk=todayKey();
+for(i=0;i<first;i++){var e=document.createElement('div');e.className='cal-day empty';grid.appendChild(e);}
+for(d=1;d<=total;d++){
+var key=calYear+'-'+String(calMonth+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+var el=document.createElement('div');el.className='cal-day';el.textContent=d;
+var rec=state.history[key];
+if(rec&&rec.c>0){el.classList.add(rec.w<5?'good':'checked');}
+else{el.classList.add('none');}
+if(key===tk)el.classList.add('today');
 grid.appendChild(el);
 }
-var legend = document.getElementById('cal-legend');
-legend.innerHTML = '<div class="cal-legend-item"><div class="cal-legend-dot" style="background:#e8e8e8"></div>'+T('cal_none')+'</div>'
-+'<div class="cal-legend-item"><div class="cal-legend-dot" style="background:#FF6B9D"></div>'+T('cal_checked')+'</div>'
-+'<div class="cal-legend-item"><div class="cal-legend-dot" style="background:var(--theme)"></div>'+T('cal_good')+'</div>';
+document.getElementById('cal-legend').innerHTML=
+'<div class="cal-legend-item"><div class="cal-legend-dot" style="background:#e8e8e8"></div>'+T('cal_none')+'</div>'+
+'<div class="cal-legend-item"><div class="cal-legend-dot" style="background:#FF6B9D"></div>'+T('cal_checked')+'</div>'+'<div class="cal-legend-item"><div class="cal-legend-dot" style="background:var(--theme)"></div>'+T('cal_good')+'</div>';
 }
 
-// ===== 面板 =====
-function togglePanel(id){
-document.getElementById('body-'+id).classList.toggle('open');
-document.getElementById('arrow-'+id).classList.toggle('open');
-}
-
+// ===== 面板/设置 =====
+function togglePanel(id){document.getElementById('body-'+id).classList.toggle('open');document.getElementById('arrow-'+id).classList.toggle('open');}
 function togglePreCheck(){
-var on = document.getElementById('set-precheck').checked;
-state.settings.precheck = on;
-var area = document.getElementById('pre-checkin-area');
-if(on){ area.classList.remove('hidden'); } else { area.classList.add('hidden'); }
+var on=document.getElementById('set-precheck').checked;state.settings.precheck=on;
+var area=document.getElementById('pre-checkin-area');
+if(on){area.classList.remove('hidden');}else{area.classList.add('hidden');}
 saveState();
 }
 
 // ===== 主题 =====
 function buildThemes(){
-var container = document.getElementById('theme-sections');
-container.innerHTML = '';
-for(var g=0;g<6;g++){
-var label = document.createElement('div');
-label.className = 'theme-group-label';
-label.textContent = GROUP_NAMES[g][langIdx];
-container.appendChild(label);
-var grid = document.createElement('div');
-grid.className = 'theme-grid';
-for(var i=0;i<CHARS.length;i++){
-if(CHARS[i].g !== g) continue;
-var c = CHARS[i];
-var el = document.createElement('div');
-el.className = 'theme-dot' + (i===state.settings.theme?' active':'');
-el.style.background = c.color;
-el.textContent = c.name[langIdx];
-el.title = c.name[2];el.setAttribute('data-idx', i);
-el.onclick = function(){ var idx=parseInt(this.getAttribute('data-idx')); applyTheme(idx); state.settings.theme=idx; saveState(); buildThemes(); };
+var container=document.getElementById('theme-sections');container.innerHTML='';
+var g,i;
+for(g=0;g<6;g++){
+var label=document.createElement('div');label.className='theme-group-label';label.textContent=GROUP_NAMES[g][langIdx];container.appendChild(label);
+var grid=document.createElement('div');grid.className='theme-grid';
+for(i=0;i<CHARS.length;i++){
+if(CHARS[i].g!==g)continue;
+var c=CHARS[i];
+var el=document.createElement('div');
+el.className='theme-dot'+(i===state.settings.theme?' active':'');
+el.style.background=c.color;
+el.textContent=c.name[langIdx];
+el.title=c.name[2];
+el.setAttribute('data-idx',String(i));
+el.onclick=function(){var idx=parseInt(this.getAttribute('data-idx'));applyTheme(idx);state.settings.theme=idx;saveState();buildThemes();};
 grid.appendChild(el);
 }
 container.appendChild(grid);
 }
 }
+function applyTheme(idx){var c=CHARS[idx].color;document.documentElement.style.setProperty('--theme',c);document.documentElement.style.setProperty('--theme-shadow',c+'55');}
 
-function applyTheme(idx){
-var c = CHARS[idx].color;
-document.documentElement.style.setProperty('--theme', c);
-document.documentElement.style.setProperty('--theme-shadow', c+'55');
-}
-
-// ===== 校准 =====
+// ===== 校准（无上限）=====
 function calibrate(){
-var s = parseInt(document.getElementById('cal-lb').value);
-var m = parseInt(document.getElementById('cal-min').value)||0;
-var sec = parseInt(document.getElementById('cal-sec').value)||0;
-if(isNaN(s)||s<0||s>25){ showToast('⚠️ 0~25'); return; }
-state.stamina = s;
-state.lastUpdate = Date.now() - ((30*60 - m*60 - sec)*1000);
-updateDisplay(); saveState();
-showToast('🔧 '+T('toast_calib'));
+var s=parseInt(document.getElementById('cal-lb').value);
+var m=parseInt(document.getElementById('cal-min').value)||0;
+var sec=parseInt(document.getElementById('cal-sec').value)||0;
+if(isNaN(s)||s<0){showToast('⚠️ ≥0');return;}
+state.stamina=s;
+state.lastUpdate=Date.now()-((30*60-m*60-sec)*1000);
+updateDisplay();saveState();showToast('🔧 '+T('toast_calib'));
 }
 
 // ===== 导入导出 =====
 function exportData(){
-var blob = new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
-var a = document.createElement('a');
-a.href = URL.createObjectURL(blob);
-a.download = 'psekai_lb_backup.json';
-a.click();
+var blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='psekai_lb_backup.json';a.click();
 showToast('📤 '+T('toast_export'));
 }
-
 function importData(e){
-var file = e.target.files[0];
-if(!file) return;
-var reader = new FileReader();
-reader.onload = function(ev){
-try{
-var d = JSON.parse(ev.target.result);
-state = d;
-saveState(); recalcLB(); applyLang();
-document.getElementById('set-remind').checked = state.settings.remind;
-document.getElementById('set-precheck').checked = state.settings.precheck;
-togglePreCheck();
-showToast('📥 '+T('toast_import'));
-}catch(err){ showToast('⚠️ '+T('toast_import_err')); }};
-reader.readAsText(file);
-e.target.value = '';
+var file=e.target.files[0];if(!file)return;
+var reader=new FileReader();
+reader.onload=function(ev){
+try{var d=JSON.parse(ev.target.result);state=d;saveState();recalcLB();applyLang();
+document.getElementById('set-remind').checked=state.settings.remind;
+document.getElementById('set-precheck').checked=state.settings.precheck;togglePreCheck();
+showToast('📥 '+T('toast_import'));}
+catch(err){showToast('⚠️ '+T('toast_import_err'));}
+};reader.readAsText(file);e.target.value='';
 }
 
 // ===== 语言 =====
-function changeLang(){
-state.settings.lang = document.getElementById('lang-select').value;
-saveState();
-applyLang();
-}
-
+function changeLang(){state.settings.lang=document.getElementById('lang-select').value;saveState();applyLang();}
 function applyLang(){
-langIdx = LANG_IDX[state.settings.lang] || 0;
-L = I18N[state.settings.lang] || I18N.meme;
-document.getElementById('t-panel-checkin').textContent = T('panel_checkin');
-document.getElementById('t-panel-cal').textContent = T('panel_cal');
-document.getElementById('t-panel-data').textContent = T('panel_data');
-document.getElementById('t-panel-set').textContent = T('panel_set');
-document.getElementById('t-cost-label').textContent = T('cost_label');
-document.getElementById('t-delay-title').textContent = T('delay_title');
-document.getElementById('t-delay-hint').textContent = T('delay_hint');
-document.getElementById('t-drink-title').textContent = T('drink_title');
-document.getElementById('t-drink-s').textContent = T('drink_s');
-document.getElementById('t-drink-s-desc').textContent = T('drink_s_desc');
-document.getElementById('t-drink-l').textContent = T('drink_l');
-document.getElementById('t-drink-l-desc').textContent = T('drink_l_desc');
-document.getElementById('t-checkin-btn').textContent = T('checkin_btn');
-document.getElementById('t-remind').textContent = T('remind');
-document.getElementById('t-remind-sub').textContent = T('remind_sub');
-document.getElementById('t-precheck').textContent = T('precheck');
-document.getElementById('t-precheck-sub').textContent = T('precheck_sub');
-document.getElementById('t-theme-title').textContent = T('theme_title');
-document.getElementById('t-theme-hint').textContent = T('theme_hint');
-document.getElementById('t-calib-title').textContent = T('calib_title');
-document.getElementById('t-calib-hint').textContent = T('calib_hint');
-document.getElementById('t-calib-cur').textContent = T('calib_cur');
-document.getElementById('t-calib-next').textContent = T('calib_next');
-document.getElementById('t-calib-btn').textContent = T('calib_btn');
-document.getElementById('t-lang-label').textContent = T('lang');
-document.getElementById('t-export').textContent = T('export_btn');
-document.getElementById('t-import').textContent = T('import_btn');
-document.getElementById('lang-select').value = state.settings.lang;
-updateNotifStatus();
-buildThemes();
-renderCalendar();
-updateCostUI();
-tick();
-}
-// ===== Toast =====
-function showToast(msg){
-var t = document.getElementById('toast');
-t.textContent = msg;
-t.classList.add('show');
-setTimeout(function(){ t.classList.remove('show'); }, 2500);
+langIdx=LANG_IDX[state.settings.lang]||0;
+L=I18N[state.settings.lang]||I18N.meme;
+document.getElementById('t-panel-checkin').textContent=T('panel_checkin');
+document.getElementById('t-panel-cal').textContent=T('panel_cal');
+document.getElementById('t-panel-data').textContent=T('panel_data');
+document.getElementById('t-panel-set').textContent=T('panel_set');
+document.getElementById('t-cost-label').textContent=T('cost_label');
+document.getElementById('t-delay-title').textContent=T('delay_title');
+document.getElementById('t-delay-hint').textContent=T('delay_hint');
+document.getElementById('t-drink-title').textContent=T('drink_title');
+document.getElementById('t-drink-s').textContent=T('drink_s');
+document.getElementById('t-drink-s-desc').textContent=T('drink_s_desc');
+document.getElementById('t-drink-l').textContent=T('drink_l');
+document.getElementById('t-drink-l-desc').textContent=T('drink_l_desc');
+document.getElementById('t-ad').textContent=T('ad_name');
+document.getElementById('t-ad-desc').textContent=T('ad_desc');
+document.getElementById('t-ad-hint').textContent=T('ad_hint');
+document.getElementById('t-checkin-btn').textContent=T('checkin_btn');
+document.getElementById('t-remind').textContent=T('remind');
+document.getElementById('t-remind-sub').textContent=T('remind_sub');
+document.getElementById('t-precheck').textContent=T('precheck');
+document.getElementById('t-precheck-sub').textContent=T('precheck_sub');
+document.getElementById('t-theme-title').textContent=T('theme_title');
+document.getElementById('t-theme-hint').textContent=T('theme_hint');
+document.getElementById('t-calib-title').textContent=T('calib_title');
+document.getElementById('t-calib-hint').textContent=T('calib_hint');
+document.getElementById('t-calib-cur').textContent=T('calib_cur');
+document.getElementById('t-calib-next').textContent=T('calib_next');
+document.getElementById('t-calib-btn').textContent=T('calib_btn');
+document.getElementById('t-lang-label').textContent=T('lang');
+document.getElementById('t-export').textContent=T('export_btn');
+document.getElementById('t-import').textContent=T('import_btn');document.getElementById('lang-select').value=state.settings.lang;
+updateNotifStatus();buildThemes();renderCalendar();updateCostUI();tick();
 }
 
-// ===== 滑块拖动 =====
+function showToast(msg){var t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show');},2500);}
+
 function initCostSlider(){
 updateCostUI();
-var track = document.getElementById('cost-track');
-var dragging = false;
-function setX(cx){
-var r = track.getBoundingClientRect();
-var x = Math.max(0, Math.min(cx - r.left, r.width));
-costVal = Math.round(1 + (x/r.width)*9);
-updateCostUI();
-}
-track.addEventListener('mousedown', function(e){ dragging=true; setX(e.clientX); e.preventDefault(); });
-document.addEventListener('mousemove', function(e){ if(dragging) setX(e.clientX); });
-document.addEventListener('mouseup', function(){ dragging=false; });
-track.addEventListener('touchstart', function(e){ dragging=true; setX(e.touches[0].clientX); }, {passive:true});
-document.addEventListener('touchmove', function(e){ if(dragging) setX(e.touches[0].clientX); }, {passive:true});
-document.addEventListener('touchend', function(){ dragging=false; });
+var track=document.getElementById('cost-track');var dragging=false;
+function setX(cx){var r=track.getBoundingClientRect();var x=Math.max(0,Math.min(cx-r.left,r.width));costVal=Math.round(1+(x/r.width)*9);updateCostUI();}
+track.addEventListener('mousedown',function(e){dragging=true;setX(e.clientX);e.preventDefault();});
+document.addEventListener('mousemove',function(e){if(dragging)setX(e.clientX);});
+document.addEventListener('mouseup',function(){dragging=false;});
+track.addEventListener('touchstart',function(e){dragging=true;setX(e.touches[0].clientX);},{passive:true});
+document.addEventListener('touchmove',function(e){if(dragging)setX(e.touches[0].clientX);},{passive:true});
+document.addEventListener('touchend',function(){dragging=false;});
 }
 
-// ===== 初始化 =====
 function init(){
+initSW();
 loadState();
 recalcLB();
-document.getElementById('set-remind').checked = state.settings.remind;
-document.getElementById('set-precheck').checked = state.settings.precheck;
+document.getElementById('set-remind').checked=state.settings.remind;
+document.getElementById('set-precheck').checked=state.settings.precheck;
 togglePreCheck();
 initCostSlider();
-var now = new Date();
-calYear = now.getFullYear();
-calMonth = now.getMonth();
+var now=new Date();calYear=now.getFullYear();calMonth=now.getMonth();
 applyLang();
-setInterval(tick, 1000);
+setInterval(tick,1000);
 }
-
 init();
 </script>
 </body>

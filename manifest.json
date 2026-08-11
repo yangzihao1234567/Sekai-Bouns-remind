@@ -1,0 +1,9 @@
+{
+  "name": "世界计划 Live Bonus 计算器",
+  "short_name": "PJSK LB",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#e6e6fa",
+  "theme_color": "#39C5BB",
+  "icons": []
+}
